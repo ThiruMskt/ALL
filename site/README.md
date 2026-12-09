@@ -25,7 +25,7 @@ site/
 ├── gallery.html      ← 19 photos + category filters + lightbox
 ├── contact.html      ← contact cards + Google map + CTA
 ├── css/style.css     ← colors, fonts, layout (+ multi-page styles)
-├── js/script.js      ← menu, lightbox, filters, scroll effects (multi-page safe)
+├── /js/script.js      ← menu, lightbox, filters, scroll effects (multi-page safe)
 ├── images/           ← gallery + hero images
 ├── logo/             ← 3 Focus Queen logos (site logo: Gemini_..._gziavsgziavsgzia.png)
 └── README.md
