@@ -1,0 +1,8 @@
+{
+  "redirects": [
+    { "source": "/", "destination": "/site3/", "permanent": false },
+    { "source": "/site", "destination": "/site/", "permanent": true },
+    { "source": "/site2", "destination": "/site2/", "permanent": true },
+    { "source": "/site3", "destination": "/site3/", "permanent": true }
+  ]
+}
