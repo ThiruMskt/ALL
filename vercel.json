@@ -1,10 +1,10 @@
 {
   "redirects": [
-    { "source": "/", "destination": "/site/", "permanent": false },
-    { "source": "/site", "destination": "/site/", "permanent": true },
-    { "source": "/site2", "destination": "/site/", "permanent": true },
-    { "source": "/site2/:path*", "destination": "/site/", "permanent": true },
-    { "source": "/site3", "destination": "/site/", "permanent": true },
-    { "source": "/site3/:path*", "destination": "/site/", "permanent": true }
+    { "source": "/site", "destination": "/", "permanent": true },
+    { "source": "/site/:path*", "destination": "/:path*", "permanent": true },
+    { "source": "/site2", "destination": "/", "permanent": true },
+    { "source": "/site2/:path*", "destination": "/", "permanent": true },
+    { "source": "/site3", "destination": "/", "permanent": true },
+    { "source": "/site3/:path*", "destination": "/", "permanent": true }
   ]
 }
