@@ -51,7 +51,7 @@ if (fbtns.length) {
 const io = new IntersectionObserver(entries => {
   entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
 }, { threshold: 0.12 });
-document.querySelectorAll('.section-head, .card, .quote, .info-card, .g-item, .about-text, .about-media, .step, .reach-media, .reach-text')
+document.querySelectorAll('.section-head, .card, .quote, .info-card, .about-text, .about-media, .step, .reach-media, .reach-text')
   .forEach(el => { el.classList.add('reveal'); io.observe(el); });
 
 // 6) Auto year
