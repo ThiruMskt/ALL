@@ -126,6 +126,77 @@
   </div>
 </section>
 
+<!-- ============ ENQUIRY FORM ============ -->
+<section class="section" id="enquiry" style="background:var(--cream)">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Contact Us</p>
+      <h2>Send your enquiry</h2>
+      <p class="sub">Fill the form below — your message opens directly in WhatsApp, so we can reply the same day.</p>
+    </div>
+
+    <form class="enquiry-form" id="enquiryForm" novalidate>
+      <div class="form-grid">
+        <label class="field">
+          <span>Your Name *</span>
+          <input type="text" name="name" id="fName" placeholder="e.g. Priya &amp; Karthik" autocomplete="name" required>
+        </label>
+
+        <label class="field">
+          <span>Phone / WhatsApp *</span>
+          <input type="tel" name="phone" id="fPhone" placeholder="+91 98765 43210" autocomplete="tel" required>
+        </label>
+
+        <label class="field">
+          <span>Email</span>
+          <input type="email" name="email" id="fEmail" placeholder="you@example.com" autocomplete="email">
+        </label>
+
+        <label class="field">
+          <span>Service Needed</span>
+          <select name="service" id="fService">
+            <option>Traditional Wedding</option>
+            <option>Candid Wedding</option>
+            <option>Destination Weddings</option>
+            <option>Pre-Wedding &amp; Engagement</option>
+            <option>Maternity Photography</option>
+            <option>Newborn &amp; Baby Shoot</option>
+            <option>Bridal &amp; Couple Portraits</option>
+            <option>Birthday &amp; Family</option>
+            <option>Post-Wedding &amp; Cinematic</option>
+            <option>Events &amp; Promo Shoots</option>
+            <option>Christian / Hindu / Muslim</option>
+            <option>Editing &amp; Album Design</option>
+            <option>Other / Not sure yet</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Event Date</span>
+          <input type="date" name="date" id="fDate">
+        </label>
+
+        <label class="field">
+          <span>Venue / City</span>
+          <input type="text" name="venue" id="fVenue" placeholder="Madurai, Tamil Nadu">
+        </label>
+
+        <label class="field field-full">
+          <span>Your Message</span>
+          <textarea name="message" id="fMsg" rows="4" placeholder="Tell us about your functions, guest count, budget or any special request…"></textarea>
+        </label>
+      </div>
+
+      <div class="form-foot">
+        <button type="submit" class="btn btn-gold btn-lg">💬 Send Enquiry on WhatsApp</button>
+        <small class="form-note">We usually reply the same day · No spam, ever.</small>
+      </div>
+
+      <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
 <!-- ============ CTA BAND ============ -->
 <section class="cta-band">
   <div class="container">
@@ -171,6 +242,57 @@
   <svg viewBox="0 0 32 32" width="30" height="30" fill="#fff"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.1.6 4.2 1.7 6L4 29l8.2-1.6c1.7.9 3.6 1.4 5.6 1.4h.2c6.6 0 12-5.4 12-12S22.6 3 16 3zm0 21.8c-1.7 0-3.4-.5-4.9-1.3l-.4-.2-4.9 1 1-4.7-.3-.4c-1-1.6-1.5-3.4-1.5-5.3 0-5.4 4.4-9.8 9.8-9.8s9.8 4.4 9.8 9.8-4.4 9.9-9.6 9.9zm5.4-7.3c-.3-.1-1.7-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.2-.3.2-.6.1c-.3-.1-1.2-.5-2.4-1.5-.9-.8-1.5-1.8-1.6-2.1s0-.4.1-.6l.4-.5c.1-.2.1-.3.2-.5s0-.4 0-.5c-.1-.1-.7-1.6-.9-2.2s-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1.1 1.1-1.1 2.7 1.2 3.1 1.3 3.3c.1.2 2.3 3.5 5.5 4.9.8.3 1.4.5 1.8.7.8.2 1.5.2 2.1.1.6-.1 1.7-.7 2-1.4s.3-1.3.2-1.4c-.1-.1-.3-.2-.6-.3z"/></svg>
 </a>
 
+<script>
+/* ---- Contact form → WhatsApp enquiry (no backend needed) ---- */
+(function () {
+  var form = document.getElementById('enquiryForm');
+  if (!form) return;
+  var WA_NUMBER = '919342351491';
+  var statusEl = document.getElementById('formStatus');
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    var byId = function (id) { return document.getElementById(id); };
+    var name = byId('fName').value.trim();
+    var phone = byId('fPhone').value.trim();
+
+    if (name.length < 2) {
+      statusEl.textContent = 'Please enter your name.';
+      byId('fName').focus();
+      return;
+    }
+    if (phone.replace(/\D/g, '').length < 10) {
+      statusEl.textContent = 'Please enter a valid phone number (10 digits).';
+      byId('fPhone').focus();
+      return;
+    }
+
+    var lines = [
+      'Hi Focus Queen Team, I am contacting you from online.',
+      '',
+      'Name: ' + name,
+      'Phone: ' + phone
+    ];
+    var email = byId('fEmail').value.trim();
+    if (email) lines.push('Email: ' + email);
+    lines.push('Service: ' + byId('fService').value);
+    var date = byId('fDate').value;
+    if (date) lines.push('Event Date: ' + date);
+    var venue = byId('fVenue').value.trim();
+    if (venue) lines.push('Venue: ' + venue);
+    var msg = byId('fMsg').value.trim();
+    if (msg) lines.push('Message: ' + msg);
+
+    statusEl.textContent = 'Opening WhatsApp… your message is ready to send.';
+    window.open(
+      'https://api.whatsapp.com/send?phone=' + WA_NUMBER + '&text=' + encodeURIComponent(lines.join('\n')),
+      '_blank',
+      'noopener'
+    );
+  });
+})();
+</script>
 <script src="./js/script.js"></script>
 </body>
 </html>
