@@ -1,14 +1,74 @@
 {
   "redirects": [
-    { "source": "/site", "destination": "/", "permanent": true },
-    { "source": "/site/", "destination": "/", "permanent": true },
-    { "source": "/site/index.html", "destination": "/", "permanent": true },
-    { "source": "/site/:path*", "destination": "/:path*", "permanent": true },
-    { "source": "/site2", "destination": "/", "permanent": true },
-    { "source": "/site2/", "destination": "/", "permanent": true },
-    { "source": "/site2/:path*", "destination": "/", "permanent": true },
-    { "source": "/site3", "destination": "/", "permanent": true },
-    { "source": "/site3/", "destination": "/", "permanent": true },
-    { "source": "/site3/:path*", "destination": "/", "permanent": true }
+    {
+      "source": "/site",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/site/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/site/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/site/:path*",
+      "destination": "/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/site2",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/site2/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/site2/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/site3",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/site3/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/site3/:path*",
+      "destination": "/",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)\\.(css|js)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/logo/og-card.jpg",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
+      ]
+    }
   ]
 }
