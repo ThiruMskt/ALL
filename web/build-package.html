@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Build Your Package — Focus Queen Photography</title>
+<meta name="description" content="Pick exactly the coverage you need — traditional & candid photo/video, drone, LED wall — and get an instant estimate sent to WhatsApp. Focus Queen Photography, Madurai.">
+<meta name="theme-color" content="#5D1420">
+<link rel="icon" href="assets/logo/favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/logo/og-card.jpg">
+<meta property="og:title" content="Build Your Package — Focus Queen Photography">
+<meta property="og:description" content="Pick exactly the coverage you need and get an instant estimate sent to WhatsApp.">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="assets/logo/og-card.jpg">
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+  /* ============================================================
+     Build Your Package — page-specific styles
+     (reuses the site's existing color/type tokens from styles.css)
+     ============================================================ */
+  .builder-wrap { display: grid; grid-template-columns: 1fr 360px; gap: var(--sp-lg); align-items: start; }
+  @media (max-width: 960px) { .builder-wrap { grid-template-columns: 1fr; } }
+
+  .builder-cat { background: var(--cream-warm); border: 1px solid rgba(43,42,37,0.08); border-radius: 14px; padding: var(--sp-md); margin-bottom: var(--sp-md); }
+  .builder-cat__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-sm); margin-bottom: var(--sp-sm); }
+  .builder-cat__head h3 { font-family: var(--font-display); font-size: var(--fs-h3); margin: 0; color: var(--sage-deep); }
+  .builder-cat__head span { font-family: var(--font-label); font-size: var(--fs-label); color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.06em; }
+
+  .builder-row { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-sm); padding: 0.85rem 0; border-top: 1px solid rgba(43,42,37,0.08); }
+  .builder-row:first-of-type { border-top: none; }
+  .builder-row__label { flex: 1; min-width: 0; }
+  .builder-row__label strong { display: block; font-family: var(--font-body); font-weight: 600; color: var(--ink); }
+  .builder-row__label small { display: block; color: var(--ink-soft); font-size: var(--fs-small); margin-top: 2px; }
+
+  .builder-control { display: flex; align-items: center; gap: var(--sp-sm); flex-shrink: 0; }
+
+  .stepper { display: flex; align-items: center; border: 1px solid rgba(43,42,37,0.18); border-radius: 999px; overflow: hidden; background: var(--white); }
+  .stepper button { width: 34px; height: 34px; border: none; background: transparent; font-size: 1.1rem; color: var(--sage-deep); cursor: pointer; line-height: 1; }
+  .stepper button:hover { background: var(--cream); }
+  .stepper span { min-width: 28px; text-align: center; font-weight: 600; font-family: var(--font-body); }
+
+  .builder-select { padding: 0.5rem 0.75rem; border-radius: 8px; border: 1px solid rgba(43,42,37,0.18); background: var(--white); font-family: var(--font-body); font-size: var(--fs-small); color: var(--ink); }
+
+  .builder-price { min-width: 92px; text-align: right; font-family: var(--font-body); font-weight: 600; color: var(--sage-deep); }
+
+  /* Sticky estimate panel */
+  .estimate-panel { position: sticky; top: calc(var(--nav-height) + 1.5rem); background: var(--sage-deep); color: var(--cream); border-radius: 16px; padding: var(--sp-md); }
+  .estimate-panel h3 { font-family: var(--font-display); font-size: var(--fs-h3); margin: 0 0 var(--sp-sm); color: var(--white); }
+  .estimate-list { list-style: none; margin: 0 0 var(--sp-sm); padding: 0; max-height: 260px; overflow-y: auto; }
+  .estimate-list li { display: flex; justify-content: space-between; gap: 0.75rem; padding: 0.4rem 0; font-size: var(--fs-small); border-bottom: 1px dashed rgba(248,244,236,0.2); }
+  .estimate-list__empty { color: rgba(248,244,236,0.65); font-size: var(--fs-small); padding: 0.5rem 0; }
+  .estimate-total { display: flex; justify-content: space-between; align-items: baseline; padding-top: var(--sp-sm); border-top: 1px solid rgba(248,244,236,0.3); margin-bottom: var(--sp-md); }
+  .estimate-total span:first-child { font-family: var(--font-label); text-transform: uppercase; letter-spacing: 0.06em; font-size: var(--fs-label); color: rgba(248,244,236,0.8); }
+  .estimate-total span:last-child { font-family: var(--font-display); font-size: 1.8rem; color: var(--gold); }
+
+  .btn--whatsapp { display: flex; align-items: center; justify-content: center; gap: 0.5rem; width: 100%; background: #25D366; color: #fff; border: none; border-radius: 999px; padding: 0.9rem 1rem; font-family: var(--font-label); font-weight: 500; letter-spacing: 0.03em; cursor: pointer; transition: filter var(--dur-fast) var(--ease-silk); text-decoration: none; }
+  .btn--whatsapp:hover { filter: brightness(1.08); }
+  .btn--whatsapp svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+  .estimate-note { font-size: var(--fs-label); color: rgba(248,244,236,0.7); margin-top: var(--sp-sm); line-height: 1.5; }
+
+  .builder-toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); background: var(--ink); color: var(--white); padding: 0.75rem 1.25rem; border-radius: 999px; font-size: var(--fs-small); opacity: 0; pointer-events: none; transition: all var(--dur-med) var(--ease-silk); z-index: 200; max-width: calc(100vw - 32px); text-align: center; }
+  .builder-toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ============================================================
+     Responsive — tablet & mobile
+     ============================================================ */
+
+  /* Tablet: keep two columns a little longer, tighten spacing */
+  @media (max-width: 960px) {
+    .estimate-panel { position: static; margin-top: var(--sp-md); }
+  }
+
+  /* Small tablet / large phone */
+  @media (max-width: 700px) {
+    .builder-cat { padding: var(--sp-sm); }
+
+    .builder-row {
+      flex-wrap: wrap;
+      align-items: flex-start;
+      row-gap: 0.6rem;
+    }
+    .builder-row__label { flex-basis: 100%; }
+    .builder-control {
+      flex-wrap: wrap;
+      width: 100%;
+      justify-content: space-between;
+    }
+    .builder-select { flex: 1 1 auto; min-width: 0; }
+    .builder-price { min-width: auto; margin-left: auto; }
+  }
+
+  /* Phone */
+  @media (max-width: 480px) {
+    .builder-cat__head { flex-wrap: wrap; row-gap: 0.2rem; }
+
+    .stepper button { width: 40px; height: 40px; font-size: 1.25rem; }
+    .stepper span { min-width: 24px; }
+
+    .builder-select { font-size: 16px; padding: 0.6rem 0.6rem; }
+
+    .estimate-panel { padding: var(--sp-sm); border-radius: 12px; }
+    .estimate-total span:last-child { font-size: 1.5rem; }
+    .estimate-list { max-height: 220px; }
+
+    .btn--whatsapp { padding: 1rem; font-size: var(--fs-small); }
+
+    .builder-toast { bottom: 16px; padding: 0.65rem 1rem; font-size: 0.85rem; }
+  }
+</style>
+</head>
+<body class="body--inner">
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="brand"><img class="brand__logo" src="assets/logo/og-logo.jpg" alt="Focus Queen Photography" width="46" height="46"><span class="brand__text">FOCUS QUEEN<small>Photography &middot; Madurai</small></span></a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="about.html">About</a>
+        <a class="nav-link" href="portfolio.html">Portfolio</a>
+        <a class="nav-link" href="packages.html">Packages</a>
+        <a class="nav-link" href="build-package.html">Build Your Package</a>
+        <a class="nav-link" href="services.html">Services</a>
+        <a class="nav-link" href="testimonials.html">Testimonials</a>
+      </nav>
+
+      <div class="nav-cta-wrap">
+        <a href="contact.html" class="nav-cta">Enquire Now</a>
+      </div>
+
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="mobile-menu" aria-label="Mobile">
+    <a class="nav-link" href="index.html">Home</a>
+    <a class="nav-link" href="about.html">About</a>
+    <a class="nav-link" href="portfolio.html">Portfolio</a>
+    <a class="nav-link" href="packages.html">Packages</a>
+    <a class="nav-link" href="build-package.html">Build Your Package</a>
+    <a class="nav-link" href="services.html">Services</a>
+    <a class="nav-link" href="testimonials.html">Testimonials</a>
+    <a class="nav-link" href="contact.html">Contact</a>
+    <a href="contact.html" class="nav-cta">Enquire Now</a>
+  </nav>
+
+  <main id="main">
+    <section class="page-hero" data-reveal>
+      <span class="eyebrow">Custom Estimate</span>
+      <h1>Build Your Package</h1>
+      <p class="page-hero__sub">Choose exactly what you want — photographers, videographers, candid teams, drone,
+        LED wall size, albums and prints. See the estimate update instantly, then send it straight to us on
+        WhatsApp. No PDFs, no sample images to send back and forth.</p>
+    </section>
+
+    <section class="section container">
+      <div class="builder-wrap">
+
+        <!-- ============ LEFT: SERVICE SELECTION ============ -->
+        <div>
+
+          <div class="builder-cat" data-reveal>
+            <div class="builder-cat__head"><h3>Traditional Coverage</h3><span>Per person, full day</span></div>
+            <div class="builder-row">
+              <div class="builder-row__label"><strong>Traditional Photography</strong><small>Full ceremony photo coverage</small></div>
+              <div class="builder-control">
+                <div class="stepper" data-item="traditionalPhoto" data-unit="8000">
+                  <button type="button" data-action="dec">−</button><span data-qty>0</span><button type="button" data-action="inc">+</button>
+                </div>
+                <span class="builder-price" data-price>₹0</span>
+              </div>
+            </div>
+            <div class="builder-row">
+              <div class="builder-row__label"><strong>Traditional Videography</strong><small>Full ceremony video coverage</small></div>
+              <div class="builder-control">
+                <div class="stepper" data-item="traditionalVideo" data-unit="10000">
+                  <button type="button" data-action="dec">−</button><span data-qty>0</span><button type="button" data-action="inc">+</button>
+                </div>
+                <span class="builder-price" data-price>₹0</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="builder-cat" data-reveal>
+            <div class="builder-cat__head"><h3>Candid Coverage</h3><span>Per person, full day</span></div>
+            <div class="builder-row">
+              <div class="builder-row__label"><strong>Candid Photography</strong><small>Unscripted, in-between moments</small></div>
+              <div class="builder-control">
+                <div class="stepper" data-item="candidPhoto" data-unit="12000">
+                  <button type="button" data-action="dec">−</button><span data-qty>0</span><button type="button" data-action="inc">+</button>
+                </div>
+                <span class="builder-price" data-price>₹0</span>
+              </div>
+            </div>
+            <div class="builder-row">
+              <div class="builder-row__label"><strong>Candid Videography</strong><small>Cinematic handheld coverage</small></div>
+              <div class="builder-control">
+                <div class="stepper" data-item="candidVideo" data-unit="15000">
+                  <button type="button" data-action="dec">−</button><span data-qty>0</span><button type="button" data-action="inc">+</button>
+                </div>
+                <span class="builder-price" data-price>₹0</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="builder-cat" data-reveal>
+            <div class="builder-cat__head"><h3>Aerial &amp; Live Screen</h3><span>Per event</span></div>
+            <div class="builder-row">
+              <div class="builder-row__label"><strong>Drone Videography</strong><small>Aerial coverage of venue &amp; procession</small></div>
+              <div class="builder-control">
+                <div class="stepper" data-item="drone" data-unit="8000">
+                  <button type="button" data-action="dec">−</button><span data-qty>0</span><button type="button" data-action="inc">+</button>
+                </div>
+                <span class="builder-price" data-price>₹0</span>
+              </div>
+            </div>
+            <div class="builder-row">
+              <div class="builder-row__label"><strong>LED Wall</strong><small>Live feed for guests, choose screen ratio</small></div>
+              <div class="builder-control">
+                <select class="builder-select" id="ledSize">
+                  <option value="0">None</option>
+                  <option value="10000">6x8 — ₹10,000</option>
+                  <option value="15000">8x10 — ₹15,000</option>
+                  <option value="20000">10x12 — ₹20,000</option>
+                  <option value="28000">12x16 — ₹28,000</option>
+                </select>
+                <span class="builder-price" data-price="led">₹0</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="builder-cat" data-reveal>
+            <div class="builder-cat__head"><h3>Film &amp; Edit</h3><span>One-time</span></div>
+            <div class="builder-row">
+              <div class="builder-row__label"><strong>Cinematic Video</strong><small>Short film cut to music, full song</small></div>
+              <div class="builder-control">
+                <div class="stepper" data-item="cinematic" data-unit="15000">
+                  <button type="button" data-action="dec">−</button><span data-qty>0</span><button type="button" data-action="inc">+</button>
+                </div>
+                <span class="builder-price" data-price>₹0</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="builder-cat" data-reveal>
+            <div class="builder-cat__head"><h3>Albums, Prints &amp; Extras</h3><span>Deliverables</span></div>
+            <div class="builder-row">
+              <div class="builder-row__label"><strong>Luxury Album</strong></div>
+              <div class="builder-control">
+                <div class="stepper" data-item="luxuryAlbum" data-unit="6000">
+                  <button type="button" data-action="dec">−</button><span data-qty>0</span><button type="button" data-action="inc">+</button>
+                </div>
+                <span class="builder-price" data-price>₹0</span>
+              </div>
+            </div>
+            <div class="builder-row">
+              <div class="builder-row__label"><strong>Mini Album</strong></div>
+              <div class="builder-control">
+                <div class="stepper" data-item="miniAlbum" data-unit="3000">
+                  <button type="button" data-action="dec">−</button><span data-qty>0</span><button type="button" data-action="inc">+</button>
+                </div>
+                <span class="builder-price" data-price>₹0</span>
+              </div>
+            </div>
+            <div class="builder-row">
+              <div class="builder-row__label"><strong>12x36 Print</strong><small>Per sheet</small></div>
+              <div class="builder-control">
+                <div class="stepper" data-item="print" data-unit="400">
+                  <button type="button" data-action="dec">−</button><span data-qty>0</span><button type="button" data-action="inc">+</button>
+                </div>
+                <span class="builder-price" data-price>₹0</span>
+              </div>
+            </div>
+            <div class="builder-row">
+              <div class="builder-row__label"><strong>Frame</strong><small>Choose size</small></div>
+              <div class="builder-control">
+                <select class="builder-select" id="frameSize">
+                  <option value="0">None</option>
+                  <option value="1200">12x8 — ₹1,200</option>
+                  <option value="2200">12x18 — ₹2,200</option>
+                  <option value="3500">16x24 — ₹3,500</option>
+                  <option value="5000">20x30 — ₹5,000</option>
+                </select>
+                <div class="stepper" data-item="frame" data-unit="0" id="frameStepper">
+                  <button type="button" data-action="dec">−</button><span data-qty>0</span><button type="button" data-action="inc">+</button>
+                </div>
+                <span class="builder-price" data-price="frame">₹0</span>
+              </div>
+            </div>
+            <div class="builder-row">
+              <div class="builder-row__label"><strong>Calendar</strong></div>
+              <div class="builder-control">
+                <div class="stepper" data-item="calendar" data-unit="800">
+                  <button type="button" data-action="dec">−</button><span data-qty>0</span><button type="button" data-action="inc">+</button>
+                </div>
+                <span class="builder-price" data-price>₹0</span>
+              </div>
+            </div>
+            <div class="builder-row">
+              <div class="builder-row__label"><strong>Pen Drive</strong><small>Choose capacity</small></div>
+              <div class="builder-control">
+                <select class="builder-select" id="pendriveSize">
+                  <option value="0">None</option>
+                  <option value="800">32GB — ₹800</option>
+                  <option value="1200">64GB — ₹1,200</option>
+                  <option value="1800">128GB — ₹1,800</option>
+                </select>
+                <span class="builder-price" data-price="pendrive">₹0</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ============ RIGHT: STICKY ESTIMATE ============ -->
+        <aside class="estimate-panel" data-reveal>
+          <h3>Your Estimate</h3>
+          <ul class="estimate-list" id="estimateList">
+            <li class="estimate-list__empty">Pick your services on the left — they'll show up here.</li>
+          </ul>
+          <div class="estimate-total"><span>Total</span><span id="estimateTotal">₹0</span></div>
+          <button type="button" class="btn--whatsapp" id="sendWhatsapp">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 6.3A8.9 8.9 0 0 0 12 3.1 8.9 8.9 0 0 0 3.1 12a8.8 8.8 0 0 0 1.2 4.5L3 21l4.6-1.2A8.9 8.9 0 0 0 12 20.9 8.9 8.9 0 0 0 20.9 12a8.9 8.9 0 0 0-3.3-5.7Zm-5.6 13.2a7.4 7.4 0 0 1-3.8-1l-.3-.2-2.7.7.7-2.6-.2-.3a7.4 7.4 0 1 1 13.8-3.8 7.4 7.4 0 0 1-7.5 7.2Zm4-5.5c-.2-.1-1.3-.6-1.5-.7-.2-.1-.3-.1-.5.1l-.7.9c-.1.1-.3.2-.5.1a6 6 0 0 1-1.8-1.1 6.7 6.7 0 0 1-1.2-1.5c-.1-.2 0-.3.1-.4l.3-.4.2-.3v-.4l-.7-1.6c-.2-.4-.4-.4-.5-.4h-.5c-.1 0-.4 0-.6.3a2.7 2.7 0 0 0-.9 2c0 1.2.9 2.3 1 2.5.1.1 1.7 2.7 4.2 3.7.6.3 1 .4 1.4.5.6.2 1.1.2 1.5.1.5-.1 1.3-.5 1.5-1 .2-.5.2-.9.1-1l-.4-.2Z"/></svg>
+            Send to WhatsApp
+          </button>
+          <p class="estimate-note">This is an instant estimate, not a final quotation. We'll confirm the exact
+            amount and availability when you reach out on WhatsApp.</p>
+        </aside>
+
+      </div>
+    </section>
+
+    <section class="cta-banner" data-reveal>
+      <h2>Prefer a ready-made package instead?</h2>
+      <p>Browse our Silver to Elite tiers, already put together for engagement and wedding days.</p>
+      <a href="packages.html" class="btn btn--gold">View Packages</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="brand"><img class="brand__logo" src="assets/logo/og-logo.jpg" alt="Focus Queen Photography" width="46" height="46"><span class="brand__text">FOCUS QUEEN<small>Photography &middot; Madurai</small></span></a>
+        <p>Premium wedding &amp; engagement photography and videography, based in Madurai.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="about.html">About Us</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="packages.html">Packages</a>
+        <a href="build-package.html">Build Your Package</a>
+        <a href="services.html">Services</a>
+      </div>
+      <div class="footer-col">
+        <h4>Studio</h4>
+        <a href="testimonials.html">Testimonials</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <p>97914 69345</p>
+        <p>KK Nagar, Madurai</p>
+      </div>
+    </div>
+    <div class="container vow-line" aria-hidden="true"></div>
+    <div class="container footer-bottom">
+      <span>&copy; 2026 Focus Queen Photography. All rights reserved.</span>
+      <span>Wedding Photography &middot; Madurai</span>
+    </div>
+  </footer>
+
+  <div class="builder-toast" id="builderToast"></div>
+
+  <script src="assets/main.js"></script>
+  <script src="assets/build-package.js"></script>
+</body>
+</html>
