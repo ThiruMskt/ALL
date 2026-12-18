@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="Focus Queen Photography, Madurai — 2000+ Weddings Captured. Wedding, events, fashion and product photography shot with cinematic care. 4.6★ (229 Google reviews).">
+<title>Focus Queen Photography — Wedding, Events, Fashion & Product Photography | Madurai</title>
+<link rel="icon" href="logo/favicon.png">
+<!-- ===== Open Graph / social share thumbnail ===== -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Focus Queen Photography">
+<meta property="og:title" content="Focus Queen Photography — The Premium Wedding Company | Madurai">
+<meta property="og:description" content="Focus Queen Photography, Madurai — 2000+ Weddings Captured. Wedding, events, fashion and product photography shot with cinematic care. 4.6★ (229 Google reviews).">
+<meta property="og:image" content="https://focusqueenphotography.vercel.app/web2/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Focus Queen Photography, Madurai">
+<meta property="og:url" content="https://focusqueenphotography.vercel.app/web2/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Focus Queen Photography — The Premium Wedding Company | Madurai">
+<meta name="twitter:description" content="Focus Queen Photography, Madurai — 2000+ Weddings Captured. Wedding, events, fashion and product photography shot with cinematic care. 4.6★ (229 Google reviews).">
+<meta name="twitter:image" content="https://focusqueenphotography.vercel.app/web2/og-image.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Marcellus&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* ===== THEME: ROYAL NAVY + GOLD ===== */
+  --black:#070b16;
+  --black-rgb:7,11,22;
+  --char:#101728;
+  --gold:#d9b45b;
+  --gold-rgb:217,180,91;
+  --gold-soft:#f2d993;
+  --cream:#eef1f8;
+  --cream-rgb:238,241,248;
+  --line:rgba(217,180,91,0.28);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{scroll-behavior:smooth;}
+body{background:var(--black);color:var(--cream);font-family:'Jost',sans-serif;font-weight:300;overflow-x:hidden;width:100%;}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:500;}
+a{color:inherit;text-decoration:none;}
+img{display:block;width:100%;height:100%;object-fit:cover;}
+button,input,select,textarea{font-family:inherit;}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+.eyebrow{font-family:'Marcellus',serif;font-size:0.72rem;letter-spacing:0.32em;text-transform:uppercase;color:var(--gold);margin-bottom:18px;display:block;}
+
+/* ===== Preloader / Logo Intro ===== */
+#preloader{position:fixed;inset:0;z-index:999;background:var(--black);display:flex;align-items:center;justify-content:center;flex-direction:column;transition:opacity 0.7s ease, visibility 0.7s ease;}
+#preloader.hide{opacity:0;visibility:hidden;}
+.pl-logo{width:min(66vw,250px);aspect-ratio:1/1;object-fit:cover;border:1px solid var(--line);border-radius:16px;height:auto;opacity:0;animation:fadeup 0.8s ease forwards 0.4s;}
+.pl-sub{font-family:'Marcellus',serif;font-size:0.6rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);opacity:0;margin-top:20px;animation:fadeup 0.7s ease forwards 1.1s;}
+@keyframes fadeup{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+
+/* ===== Reveal on scroll ===== */
+.reveal{opacity:0;transform:translateY(36px);transition:opacity 0.8s ease, transform 0.8s ease;}
+.reveal.in{opacity:1;transform:translateY(0);}
+.reveal-stagger > *{opacity:0;transform:translateY(28px);transition:opacity 0.7s ease, transform 0.7s ease;}
+.reveal-stagger.in > *{opacity:1;transform:translateY(0);}
+.reveal-stagger.in > *:nth-child(1){transition-delay:0.05s;}
+.reveal-stagger.in > *:nth-child(2){transition-delay:0.15s;}
+.reveal-stagger.in > *:nth-child(3){transition-delay:0.25s;}
+.reveal-stagger.in > *:nth-child(4){transition-delay:0.35s;}
+.reveal-stagger.in > *:nth-child(5){transition-delay:0.45s;}
+.reveal-stagger.in > *:nth-child(6){transition-delay:0.55s;}
+@media (prefers-reduced-motion: reduce){
+  .reveal,.reveal-stagger>*{opacity:1!important;transform:none!important;transition:none!important;}
+  #preloader{display:none!important;}
+}
+
+/* Nav */
+header{position:fixed;top:0;left:0;right:0;z-index:50;padding:26px 5vw;display:flex;align-items:center;justify-content:space-between;transition:all 0.35s;}
+header.scrolled{background:rgba(var(--black-rgb),0.92);backdrop-filter:blur(12px);padding:17px 5vw;border-bottom:1px solid var(--line);}
+.logo{display:flex;align-items:center;gap:12px;font-family:'Cormorant Garamond',serif;font-size:1.5rem;letter-spacing:0.04em;color:var(--cream);z-index:60;position:relative;}
+.brand-logo{width:46px;height:46px;object-fit:contain;border-radius:12px;background:var(--cream);border:1px solid rgba(var(--gold-rgb),0.45);box-shadow:0 6px 18px rgba(0,0,0,0.22);flex-shrink:0;}
+.logo b{font-weight:600;}
+.logo em{color:var(--gold);font-style:italic;}
+.brand-text{display:flex;flex-direction:column;line-height:1.15;}
+.brand-text small{font-family:'Marcellus',serif;font-size:0.5rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);opacity:0.85;margin-top:4px;}
+nav{display:flex;align-items:center;gap:40px;font-family:'Marcellus',serif;font-size:0.74rem;letter-spacing:0.18em;text-transform:uppercase;}
+nav a{opacity:0.65;transition:opacity 0.2s;}
+nav a:hover{opacity:1;color:var(--gold-soft);}
+.nav-pill{border:1px solid var(--gold);padding:10px 26px;border-radius:2px;opacity:1!important;}
+.nav-pill:hover{background:var(--gold);color:var(--black)!important;}
+
+.burger{display:none;flex-direction:column;justify-content:center;gap:6px;width:38px;height:38px;background:none;border:1px solid var(--line);border-radius:2px;cursor:pointer;z-index:60;position:relative;flex-shrink:0;}
+.burger span{display:block;width:18px;height:1.5px;background:var(--gold-soft);margin:0 auto;transition:all 0.3s ease;}
+.burger.open span:nth-child(1){transform:translateY(7.5px) rotate(45deg);}
+.burger.open span:nth-child(2){opacity:0;}
+.burger.open span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg);}
+
+/* Hero */
+.hero{position:relative;min-height:100vh;min-height:100dvh;display:flex;align-items:flex-end;overflow:hidden;}
+.hero img{position:absolute;inset:0;transform:scale(1.12);animation:heroin 1.8s cubic-bezier(.25,.46,.45,.94) forwards;}
+@keyframes heroin{to{transform:scale(1);}}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(var(--black-rgb),0.35) 0%,rgba(var(--black-rgb),0.55) 55%,rgba(var(--black-rgb),0.95) 100%);}
+.hero-inner{position:relative;z-index:2;padding-bottom:90px;width:100%;}
+.hero .eyebrow{opacity:0;animation:fadeup 0.8s ease forwards 0.2s;}
+.hero h1{font-size:clamp(2.2rem,7vw,4.6rem);line-height:1.1;margin-bottom:24px;letter-spacing:0.01em;opacity:0;animation:fadeup 0.9s ease forwards 0.4s;}
+.hero h1 em{color:var(--gold-soft);font-style:italic;}
+.hero p{font-size:clamp(0.88rem,2.4vw,1rem);line-height:1.85;color:rgba(var(--cream-rgb),0.72);max-width:460px;margin-bottom:38px;font-weight:300;opacity:0;animation:fadeup 0.9s ease forwards 0.6s;}
+.cta-row{display:flex;gap:18px;align-items:center;flex-wrap:wrap;opacity:0;animation:fadeup 0.9s ease forwards 0.8s;}
+.btn-gold{padding:15px 34px;background:var(--gold);color:var(--black);font-family:'Marcellus',serif;font-size:0.78rem;letter-spacing:0.14em;text-transform:uppercase;border-radius:1px;transition:all 0.25s;white-space:nowrap;}
+.btn-gold:hover{background:var(--gold-soft);transform:translateY(-2px);}
+.btn-out{padding:14px 32px;border:1px solid rgba(var(--cream-rgb),0.3);font-family:'Marcellus',serif;font-size:0.78rem;letter-spacing:0.14em;text-transform:uppercase;border-radius:1px;transition:all 0.25s;white-space:nowrap;}
+.btn-out:hover{border-color:var(--gold);color:var(--gold-soft);}
+.hero-stats{position:absolute;bottom:90px;right:5vw;z-index:3;display:flex;gap:0;border:1px solid var(--line);opacity:0;animation:fadeup 0.9s ease forwards 1.0s;background:rgba(var(--black-rgb),0.3);backdrop-filter:blur(4px);}
+.hstat{padding:18px 28px;text-align:center;border-right:1px solid var(--line);}
+.hstat:last-child{border-right:none;}
+.hstat .n{font-family:'Cormorant Garamond',serif;font-size:1.7rem;color:var(--gold-soft);}
+.hstat .l{font-size:0.62rem;letter-spacing:0.12em;text-transform:uppercase;opacity:0.55;margin-top:4px;}
+
+/* Marquee */
+.marq{background:var(--char);padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;}
+.marq-track{display:flex;gap:70px;animation:scrollx 26s linear infinite;white-space:nowrap;width:max-content;}
+.marq-track span{font-family:'Marcellus',serif;font-size:0.74rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold-soft);opacity:0.85;}
+.marq-track span::before{content:'✦';margin-right:30px;color:var(--gold);opacity:0.6;}
+@keyframes scrollx{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* Services */
+.services{padding:clamp(70px,12vw,130px) 0;background:var(--black);}
+.section-head{max-width:600px;margin-bottom:clamp(40px,7vw,70px);}
+.section-head h2{font-size:clamp(2rem,5vw,3.2rem);line-height:1.15;}
+.section-head p{font-size:0.95rem;line-height:1.8;color:rgba(var(--cream-rgb),0.6);margin-top:18px;}
+.svc-row{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);}
+.svc{padding:40px 28px;border:1px solid var(--line);border-bottom:1px solid var(--line);transition:background 0.3s;}
+/* .svc:last-child{border-right:none;} */
+.svc:hover{background:rgba(var(--gold-rgb),0.06);}
+.svc .sn{font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:var(--gold);margin-bottom:18px;}
+.svc h3{font-size:1.2rem;margin-bottom:12px;}
+.svc p{font-size:0.85rem;line-height:1.7;color:rgba(var(--cream-rgb),0.55);}
+.svc-wide{grid-column:1/-1;display:flex;align-items:center;gap:32px;flex-wrap:wrap;background:rgba(var(--gold-rgb),0.06);}
+.svc-wide .sn{margin-bottom:0;}
+.svc-wide .svc-body{flex:1 1 420px;}
+.svc-wide h3{margin-bottom:8px;}
+.svc-wide p{margin:0;max-width:760px;}
+.svc-flag{font-family:'Marcellus',serif;font-size:0.7rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--black);background:var(--gold);padding:10px 20px;border-radius:2px;white-space:nowrap;}
+
+/* Showcase */
+.showcase{padding:0;}
+.showcase-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:340px 340px;gap:6px;}
+.sc-piece{position:relative;overflow:hidden;}
+.sc-piece:first-child{grid-row:span 2;}
+.sc-piece img{transition:transform 0.6s ease;}
+.sc-piece:hover img{transform:scale(1.06);}
+.sc-tag{position:absolute;bottom:0;left:0;right:0;padding:24px;background:linear-gradient(0deg,rgba(var(--black-rgb),0.85),transparent);font-family:'Marcellus',serif;font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold-soft);}
+
+/* Pricing */
+.pricing{padding:clamp(70px,12vw,130px) 0;background:var(--char);}
+.price-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:clamp(40px,7vw,70px);background:var(--line);border:1px solid var(--line);}
+.p-card{background:var(--black);padding:50px 36px;position:relative;}
+.p-card.best{background:var(--char);}
+.p-badge{position:absolute;top:0;left:0;right:0;text-align:center;background:var(--gold);color:var(--black);font-family:'Marcellus',serif;font-size:0.64rem;letter-spacing:0.18em;text-transform:uppercase;padding:8px;}
+.p-tier{font-family:'Marcellus',serif;font-size:0.72rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:18px;margin-top:6px;}
+.p-card.best .p-tier{margin-top:26px;}
+.p-price{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,6vw,2.8rem);color:var(--cream);margin-bottom:6px;}
+.p-price sup{font-size:1.2rem;color:var(--gold-soft);}
+.p-note{font-size:0.8rem;color:rgba(var(--cream-rgb),0.45);margin-bottom:32px;padding-bottom:32px;border-bottom:1px solid var(--line);}
+.p-features{list-style:none;margin-bottom:36px;}
+.p-features li{font-size:0.86rem;padding:9px 0;color:rgba(var(--cream-rgb),0.72);display:flex;gap:12px;}
+.p-features li::before{content:'—';color:var(--gold);flex-shrink:0;}
+.p-cta{display:block;text-align:center;padding:14px;border:1px solid var(--gold);color:var(--gold-soft);font-family:'Marcellus',serif;font-size:0.76rem;letter-spacing:0.14em;text-transform:uppercase;transition:all 0.25s;}
+.p-cta:hover,.p-card.best .p-cta{background:var(--gold);color:var(--black);}
+
+/* Testimonials */
+.testimonials{padding:clamp(70px,12vw,130px) 0;background:var(--black);}
+.test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:clamp(40px,7vw,70px);background:var(--line);border:1px solid var(--line);}
+.test-card{padding:42px 34px;background:var(--black);}
+.test-stars{color:var(--gold);font-size:0.85rem;margin-bottom:20px;letter-spacing:2px;}
+.test-quote{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.18rem;line-height:1.7;color:rgba(var(--cream-rgb),0.88);margin-bottom:24px;}
+.test-author{font-family:'Marcellus',serif;font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold-soft);opacity:0.7;}
+
+/* Process */
+.process{padding:clamp(70px,12vw,130px) 0;background:var(--char);}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:clamp(40px,7vw,70px);border-top:1px solid var(--line);}
+.step{padding:36px 30px;border:1px solid var(--line);}
+/* .step:last-child{border-right:none;} */
+.step-num{font-family:'Cormorant Garamond',serif;font-size:2.2rem;color:var(--gold);margin-bottom:18px;}
+.step h3{font-size:1.1rem;margin-bottom:10px;}
+.step p{font-size:0.84rem;line-height:1.7;color:rgba(var(--cream-rgb),0.55);}
+
+/* About */
+.about{padding:0;}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;}
+.about-img{height:600px;position:relative;}
+.about-copy{padding:100px 70px;display:flex;flex-direction:column;justify-content:center;background:var(--char);}
+.about-copy h2{font-size:clamp(1.8rem,4.5vw,2.8rem);line-height:1.2;margin:14px 0 22px;}
+.about-copy p{font-size:0.93rem;line-height:1.85;color:rgba(var(--cream-rgb),0.62);margin-bottom:18px;}
+.about-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;}
+.about-tag{padding:8px 18px;border:1px solid var(--line);font-family:'Marcellus',serif;font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--gold-soft);}
+
+/* Contact */
+.contact{padding:clamp(70px,12vw,130px) 0;background:var(--black);}
+.contact-inner{display:grid;grid-template-columns:1fr 1fr;gap:90px;align-items:start;}
+.contact h2{font-size:clamp(1.9rem,5vw,3rem);margin:14px 0 20px;}
+.contact-inner>div>p{font-size:0.93rem;line-height:1.85;color:rgba(var(--cream-rgb),0.6);margin-bottom:36px;}
+.c-detail{padding:16px 0;border-top:1px solid var(--line);display:flex;gap:18px;flex-wrap:wrap;}
+.c-detail .lbl{font-family:'Marcellus',serif;font-size:0.66rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold);width:90px;flex-shrink:0;padding-top:2px;}
+.c-detail .val{font-size:0.9rem;color:rgba(var(--cream-rgb),0.82);word-break:break-word;}
+.cform{display:flex;flex-direction:column;gap:16px;}
+.cform input,.cform select,.cform textarea{padding:14px 18px;background:var(--char);border:1px solid var(--line);font-family:'Jost',sans-serif;font-size:16px;color:var(--cream);outline:none;transition:border-color 0.2s;border-radius:1px;width:100%;}
+.cform input::placeholder,.cform textarea::placeholder{color:rgba(var(--cream-rgb),0.32);}
+.cform select{color:rgba(var(--cream-rgb),0.5);}
+.cform select option{background:var(--char);}
+.cform input:focus,.cform select:focus,.cform textarea:focus{border-color:var(--gold);}
+.cform textarea{resize:vertical;min-height:110px;}
+.c-submit{padding:16px;background:var(--gold);color:var(--black);border:none;font-family:'Marcellus',serif;font-size:0.8rem;letter-spacing:0.14em;text-transform:uppercase;cursor:pointer;transition:all 0.2s;border-radius:1px;}
+.c-submit:hover{background:var(--gold-soft);}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+
+footer{background:var(--char);padding:34px;text-align:center;border-top:1px solid var(--line);}
+footer p{font-family:'Marcellus',serif;font-size:0.72rem;color:rgba(var(--cream-rgb),0.32);letter-spacing:0.08em;padding:0 16px;}
+footer p small{display:block;font-size:0.66rem;margin-top:8px;opacity:0.8;}
+.footer-logo{width:96px;height:96px;object-fit:contain;border-radius:16px;background:var(--cream);border:1px solid rgba(var(--gold-rgb),0.35);margin:0 auto 18px;}
+
+/* ============ RESPONSIVE BREAKPOINTS ============ */
+
+/* Large tablets / small laptops */
+@media(max-width:1100px){
+  .wrap{padding:0 24px;}
+  .svc-row{grid-template-columns:repeat(2,1fr);}
+  .about-copy{padding:80px 50px;}
+}
+
+/* Tablets — switch to mobile nav */
+@media(max-width:900px){
+  header{padding:20px 5vw;}
+  header.scrolled{padding:14px 5vw;}
+  nav{position:fixed;top:0;right:0;height:100vh;height:100dvh;width:min(320px,80vw);background:rgba(var(--black-rgb),0.98);backdrop-filter:blur(14px);flex-direction:column;justify-content:center;align-items:flex-start;gap:30px;padding:40px;border-left:1px solid var(--line);transform:translateX(100%);transition:transform 0.4s cubic-bezier(.65,0,.35,1);z-index:55;}
+  nav.open{transform:translateX(0);}
+  nav a{opacity:0.85;font-size:0.9rem;}
+  .nav-pill{padding:14px 30px;}
+  .burger{display:flex;}
+
+  .showcase-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto;}
+  .sc-piece:first-child{grid-row:span 1;height:300px;}
+  .sc-piece{height:220px;}
+
+  .price-row,.test-grid{grid-template-columns:1fr;}
+  .contact-inner,.about-grid{grid-template-columns:1fr;}
+  .about-img{height:340px;order:1;}
+  .about-copy{padding:60px 32px;order:2;}
+  .contact-inner{gap:60px;}
+
+  .steps{grid-template-columns:1fr 1fr;}
+  .step{border-bottom:1px solid var(--line);}
+  /* .step:nth-child(2n){border-right:none;} */
+
+  .hero-stats{position:static;margin:30px 32px 0;flex-wrap:wrap;width:calc(100% - 64px);}
+  .hero-inner{padding-bottom:50px;}
+}
+
+/* Phones */
+@media(max-width:640px){
+  .wrap{padding:0 20px;}
+  .logo{font-size:1.25rem;}
+  .brand-logo{width:38px;height:38px;}
+
+  .hero{align-items:flex-end;}
+  .hero h1{margin-bottom:18px;}
+  .hero p{margin-bottom:28px;}
+  .cta-row{gap:12px;}
+  .btn-gold,.btn-out{padding:13px 24px;font-size:0.72rem;flex:1 1 auto;text-align:center;}
+  .hero-stats{width:calc(100% - 40px);margin:24px 20px 0;}
+  .hstat{padding:14px 14px;flex:1;}
+  .hstat .n{font-size:1.4rem;}
+  .hstat .l{font-size:0.56rem;}
+
+  .marq-track{gap:40px;}
+  .marq-track span{font-size:0.66rem;}
+
+  .svc-row{grid-template-columns:1fr;}
+  .svc{padding:32px 22px;}
+
+  .showcase-grid{grid-template-columns:1fr;}
+  .sc-piece:first-child{height:260px;}
+  .sc-piece{height:220px;}
+
+  .p-card{padding:40px 26px;}
+
+  .test-card{padding:32px 24px;}
+  .test-quote{font-size:1.05rem;}
+
+  .steps{grid-template-columns:1fr;}
+  /* .step{border-right:none!important;} */
+
+  .about-img{height:260px;}
+  .about-copy{padding:50px 22px;}
+
+  .fr{grid-template-columns:1fr;}
+  .c-detail{gap:6px 18px;}
+  .c-detail .lbl{width:auto;}
+
+  footer p{font-size:0.65rem;line-height:1.6;}
+}
+
+/* Very small phones */
+@media(max-width:380px){
+  .wrap{padding:0 16px;}
+  .hero h1{font-size:clamp(1.9rem,9vw,2.4rem);}
+  .cta-row{flex-direction:column;align-items:stretch;}
+  .hero-stats{flex-wrap:nowrap;}
+  .hstat{padding:12px 8px;}
+  .brand-text small{display:none;}
+}
+
+/* Landscape phones / short viewports */
+@media(max-height:480px) and (orientation:landscape){
+  .hero{min-height:auto;padding-top:90px;padding-bottom:30px;}
+  .hero-stats{position:static;margin-top:20px;}
+}
+</style>
+</head>
+<body>
+
+<!-- Logo Intro / Preloader -->
+<div id="preloader">
+  <img class="pl-logo" src="logo/focus-queen-logo.png" alt="Focus Queen Photography">
+  <div class="pl-sub">The Premium Wedding Company</div>
+</div>
+
+<header id="hdr">
+  <div class="logo">
+    <img class="brand-logo" src="logo/brand-logo.png" alt="Focus Queen Photography logo">
+    <span class="brand-text"><b>focus <em>QUEEN</em></b><small>Photography · Madurai</small></span>
+  </div>
+  <nav id="nav">
+    <a href="#services">Services</a>
+    <a href="#pricing">Packages</a>
+    <a href="#showcase">Showcase</a>
+    <a href="#about">Studio</a>
+    <a href="#contact" class="nav-pill">Book a Shoot</a>
+  </nav>
+  <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <img src="images/hero-endless.jpg" alt="Indian wedding reception celebration">
+  <div class="hero-inner">
+    <div class="wrap">
+      <span class="eyebrow">Wedding · Events · Fashion · Product Photography</span>
+      <h1>Make Your Big Day<br><em>Unforgettable</em></h1>
+      <p>Focus Queen Photography is Madurai's premium wedding &amp; events studio — for weddings, events, fashion and product stories told with cinematic care, not just clicked and forgotten.</p>
+      <div class="cta-row">
+        <a href="#pricing" class="btn-gold">View Packages</a>
+        <a href="#showcase" class="btn-out">See Our Work</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="hstat"><div class="n">8+</div><div class="l">Years</div></div>
+    <div class="hstat"><div class="n">300+</div><div class="l">Shoots</div></div>
+    <div class="hstat"><div class="n">4</div><div class="l">Specialities</div></div>
+  </div>
+</section>
+
+<!-- Marquee -->
+<div class="marq">
+  <div class="marq-track">
+    <span>Wedding Photography</span>
+    <span>Event Coverage</span>
+    <span>Fashion Shoots</span>
+    <span>Product Photography</span>
+    <span>Cinematic Films</span>
+    <span>Brand Campaigns</span>
+    <span>Wedding Photography</span>
+    <span>Event Coverage</span>
+    <span>Fashion Shoots</span>
+    <span>Product Photography</span>
+    <span>Cinematic Films</span>
+    <span>Brand Campaigns</span>
+  </div>
+</div>
+
+<!-- Services -->
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">What We Create</span>
+      <h2>Five crafts, one creative eye</h2>
+      <p>From the first ritual of a wedding to the last frame of a product campaign — our team of photographers, cinematographers and editors brings the same discipline to every brief.</p>
+    </div>
+    <div class="svc-row reveal-stagger">
+      <div class="svc">
+        <div class="sn">01</div>
+        <h3>Wedding Photography</h3>
+        <p>Full-day documentation of rituals, the mandap moment and candid family reactions, shot with a documentary eye.</p>
+      </div>
+      <div class="svc">
+        <div class="sn">02</div>
+        <h3>Events</h3>
+        <p>Corporate events, receptions and milestone celebrations — stage entries, performances and the energy of the room.</p>
+      </div>
+      <div class="svc">
+        <div class="sn">03</div>
+        <h3>Fashion</h3>
+        <p>Editorial-style fashion shoots for designers and models, studio-lit or on location, built for portfolios and campaigns.</p>
+      </div>
+      <div class="svc">
+        <div class="sn">04</div>
+        <h3>Product</h3>
+        <p>Clean, commercial product photography for e-commerce and catalogues — lit to sell, edited to brand standard.</p>
+      </div>
+      <div class="svc svc-wide">
+        <div class="sn">05</div>
+        <div class="svc-body">
+          <h3>60-Minute Album</h3>
+          <p>Our famous promise — your event album designed and delivered within 60 minutes, while the celebration is still fresh.</p>
+        </div>
+        <span class="svc-flag">⏱ Album in 60 min</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Showcase -->
+<section class="showcase" id="showcase">
+  <div class="showcase-grid">
+    <div class="sc-piece">
+      <img src="images/bride-portrait.jpg" alt="Indian bride wedding portrait">
+      <div class="sc-tag">Wedding</div>
+    </div>
+    <div class="sc-piece">
+      <img src="images/reception-couple.jpg" alt="Focus Queen - wedding reception">
+      <div class="sc-tag">Events</div>
+    </div>
+    <div class="sc-piece">
+      <img src="images/portrait-studio.jpg" alt="Focus Queen - studio portrait">
+      <div class="sc-tag">Fashion</div>
+    </div>
+    <div class="sc-piece">
+      <img src="images/brand-gandhi.jpg" alt="Focus Queen - festival promo design">
+      <div class="sc-tag">Brand Campaigns</div>
+    </div>
+    <div class="sc-piece">
+      <img src="images/sacred-knot.jpg" alt="Wedding couple candid moment">
+      <div class="sc-tag">Couple Candids</div>
+    </div>
+  </div>
+</section>
+
+<!-- Pricing -->
+<section class="pricing" id="pricing">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Packages</span>
+      <h2>Pricing that fits the brief</h2>
+      <p>Each package is built around event size, deliverables and timeline. Custom multi-day or commercial briefs are quoted separately.</p>
+    </div>
+    <div class="price-row reveal-stagger">
+      <div class="p-card">
+        <div class="p-tier">Essential</div>
+        <div class="p-price"><sup>₹</sup>25,000</div>
+        <div class="p-note">Single event or short shoot</div>
+        <ul class="p-features">
+          <li>1 photographer, up to 5 hours</li>
+          <li>150+ edited high-resolution images</li>
+          <li>Online gallery delivery</li>
+          <li>Basic colour correction</li>
+        </ul>
+        <a href="#contact" class="p-cta">Enquire</a>
+      </div>
+      <div class="p-card best">
+        <div class="p-badge">Most Booked</div>
+        <div class="p-tier">Signature</div>
+        <div class="p-price"><sup>₹</sup>55,000</div>
+        <div class="p-note">Wedding day or full-day event</div>
+        <ul class="p-features">
+          <li>2 photographers + 1 cinematographer</li>
+          <li>Full-day coverage</li>
+          <li>400+ edited high-resolution images</li>
+          <li>Cinematic highlight reel (2–3 min)</li>
+          <li>Online gallery + USB delivery</li>
+        </ul>
+        <a href="#contact" class="p-cta">Enquire</a>
+      </div>
+      <div class="p-card">
+        <div class="p-tier">Studio</div>
+        <div class="p-price"><sup>₹</sup>1,10,000</div>
+        <div class="p-note">Multi-day wedding or commercial shoot</div>
+        <ul class="p-features">
+          <li>3-person crew, multi-day</li>
+          <li>800+ edited high-resolution images</li>
+          <li>Full cinematic film with score</li>
+          <li>Drone coverage included</li>
+          <li>Printed album, 1 set</li>
+        </ul>
+        <a href="#contact" class="p-cta">Enquire</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="testimonials">
+  <div class="wrap">
+    <span class="eyebrow reveal">Words From Our Clients</span>
+    <h2 class="reveal" style="font-size:clamp(1.8rem,4.5vw,2.8rem);margin-top:12px;">Moments, frozen beautifully</h2>
+    <div class="test-grid reveal-stagger">
+      <div class="test-card">
+        <div class="test-stars">★★★★★</div>
+        <div class="test-quote">"Focus Queen shot our wedding like a film. Every relative kept asking who the team was."</div>
+        <div class="test-author">Meera & Vignesh, Signature Package</div>
+      </div>
+      <div class="test-card">
+        <div class="test-stars">★★★★★</div>
+        <div class="test-quote">"Our product catalogue shoot was fast, clean and exactly what our store needed."</div>
+        <div class="test-author">Ramesh K., Product Shoot</div>
+      </div>
+      <div class="test-card">
+        <div class="test-stars">★★★★★</div>
+        <div class="test-quote">"The fashion shoot photos went straight into my portfolio. True editorial quality."</div>
+        <div class="test-author">Anjali S., Fashion Shoot</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Process -->
+<section class="process">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">How We Work</span>
+      <h2>From first call to final delivery</h2>
+    </div>
+    <div class="steps reveal-stagger">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h3>Discovery Call</h3>
+        <p>We learn your event, brand or shoot requirements and the moments that matter most.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h3>Planning</h3>
+        <p>Venue or studio planning and a shot list, so nothing is left to chance on the day.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h3>Shoot Day</h3>
+        <p>A full crew works discreetly across rituals, stages, sets or product setups.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <h3>Edit &amp; Delivery</h3>
+        <p>Curated, colour-graded galleries and films delivered within 1–3 weeks.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section class="about" id="about">
+  <div class="about-grid">
+    <div class="about-img reveal">
+      <img src="images/studio-2000.jpg" alt="Focus Queen studio, Madurai">
+    </div>
+    <div class="about-copy reveal">
+      <span class="eyebrow">The Studio</span>
+      <h2>We capture the emotions, not just the moments</h2>
+      <p>Focus Queen Photography was built on one idea — every memory deserves a beautiful frame. What started as a small wedding photography unit has grown into a full creative team covering weddings, events, fashion and product work across India.</p>
+      <p>We take on a focused number of projects each month so every client gets a dedicated crew, fast turnaround and a final gallery they're proud to share.</p>
+      <div class="about-tags">
+        <span class="about-tag">Tamil &amp; English</span>
+        <span class="about-tag">Cinematic Films</span>
+        <span class="about-tag">Fast Turnaround</span>
+        <span class="about-tag">Studio + On Location</span>
+        <span class="about-tag">Madurai Based</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="contact-inner">
+      <div class="reveal">
+        <span class="eyebrow">Book a Shoot</span>
+        <h2>Let's plan your shoot</h2>
+        <p>Share your event or shoot details and we'll respond with availability and a custom quote within 24 hours.</p>
+        <div class="c-detail"><div class="lbl">Call</div><div class="val">+91 97914 69345</div></div>
+        <div class="c-detail"><div class="lbl">WhatsApp</div><div class="val">+91 93423 51491</div></div>
+        <div class="c-detail"><div class="lbl">Email</div><div class="val">hello@focusqueenphotography.in</div></div>
+        <div class="c-detail"><div class="lbl">Studio</div><div class="val">1/1, Sub-Collector Office Road, 80 Feet Rd, opp. to Sundaram Park, KK Nagar, Madurai, Tamil Nadu 625020</div></div>
+        <div class="c-detail"><div class="lbl">Hours</div><div class="val">By appointment, 7 days a week</div></div>
+      </div>
+      <div class="cform reveal">
+        <div class="fr">
+          <input type="text" placeholder="Your Name">
+          <input type="tel" placeholder="Phone Number">
+        </div>
+        <input type="email" placeholder="Email Address">
+        <select>
+          <option value="" disabled selected>Type of Shoot</option>
+          <option>Wedding</option>
+          <option>Event</option>
+          <option>Fashion</option>
+          <option>Product</option>
+        </select>
+        <input type="date">
+        <textarea placeholder="Tell us about your event or shoot..."></textarea>
+        <button class="c-submit">Send Enquiry</button>
+      </div>
+    </div>
+  </div>
+ 
+</section>
+ <footer>
+    <img class="footer-logo" src="logo/brand-logo.png" alt="Focus Queen Photography">
+    <p>© 2026 Focus Queen Photography · The Premium Wedding Company · Madurai<br>
+    <small>போக்கஸ் குயின் போட்டோகிராபி · Wedding, Events, Fashion &amp; Product</small></p>
+  </footer>
+<script>
+const hdr=document.getElementById('hdr');
+window.addEventListener('scroll',()=>hdr.classList.toggle('scrolled',scrollY>40));
+
+// Mobile nav toggle
+const burger=document.getElementById('burger');
+const nav=document.getElementById('nav');
+burger.addEventListener('click',()=>{
+  const isOpen=nav.classList.toggle('open');
+  burger.classList.toggle('open',isOpen);
+  burger.setAttribute('aria-expanded',isOpen);
+  document.body.style.overflow=isOpen?'hidden':'';
+});
+nav.querySelectorAll('a').forEach(a=>{
+  a.addEventListener('click',()=>{
+    nav.classList.remove('open');
+    burger.classList.remove('open');
+    burger.setAttribute('aria-expanded','false');
+    document.body.style.overflow='';
+  });
+});
+
+// Preloader
+window.addEventListener('load',()=>{
+  setTimeout(()=>{
+    document.getElementById('preloader').classList.add('hide');
+  },2200);
+});
+
+// Scroll reveal
+const observer=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){ e.target.classList.add('in'); observer.unobserve(e.target); }
+  });
+},{threshold:0.15});
+document.querySelectorAll('.reveal, .reveal-stagger').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
