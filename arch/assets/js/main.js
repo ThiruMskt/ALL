@@ -249,29 +249,23 @@
   });
 
   /* ----------------------------------------------------------
-     Services — floating thumbnail follows the cursor
+     Services — accordion rows (expand in place, no navigation)
      ---------------------------------------------------------- */
-  if (FINE && !REDUCE) {
-    var thumb = $('#svcThumb');
-    if (thumb) {
-      var timgs = $$('img', thumb);
-      var tx = gsap.quickTo(thumb, 'left', { duration: .55, ease: 'power3' });
-      var ty = gsap.quickTo(thumb, 'top',  { duration: .55, ease: 'power3' });
-
-      window.addEventListener('mousemove', function (e) {
-        tx(e.clientX); ty(e.clientY);
-      }, { passive: true });
-
-      $$('[data-svc]').forEach(function (row) {
-        row.addEventListener('mouseenter', function () {
-          var i = parseInt(row.getAttribute('data-img'), 10) || 0;
-          timgs.forEach(function (im, k) { im.classList.toggle('is-on', k === i); });
-          thumb.classList.add('is-on');
-        });
-        row.addEventListener('mouseleave', function () { thumb.classList.remove('is-on'); });
+  $$('.svc__head').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var row = btn.closest('.svc');
+      var willOpen = !row.classList.contains('is-open');
+      $$('.svc.is-open').forEach(function (open) {
+        if (open !== row) {
+          open.classList.remove('is-open');
+          var ob = open.querySelector('.svc__head');
+          if (ob) ob.setAttribute('aria-expanded', 'false');
+        }
       });
-    }
-  }
+      row.classList.toggle('is-open', willOpen);
+      btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+    });
+  });
 
   /* ----------------------------------------------------------
      Reveals — set up once webfonts have settled
