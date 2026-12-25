@@ -239,3 +239,8 @@ section[id]{scroll-margin-top:76px}
 }
 
 
+
+.brand img{display:block;height:62px;width:auto}
+.foot-logo{display:block;width:230px;height:auto;margin-bottom:20px}
+@media(max-width:600px){.brand img{height:50px}}
+@media(max-width:860px){header{display:flex;justify-content:space-between;align-items:center}header #menu{margin-left:auto}header.open{flex-wrap:wrap}header.open #nav{order:3;flex-basis:100%}}
