@@ -1,0 +1,13 @@
+{
+  "name": "GK Interior — Home Interiors, Puducherry",
+  "short_name": "GK Interior",
+  "description": "A-Z home interiors in Puducherry: modular kitchen, wardrobes, TV unit, pooja unit, false ceiling and aluminium partitions.",
+  "icons": [
+    { "src": "/assets/img/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/img/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ],
+  "theme_color": "#f0efe8",
+  "background_color": "#f0efe8",
+  "display": "standalone",
+  "start_url": "/"
+}

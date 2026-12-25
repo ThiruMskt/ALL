@@ -1,0 +1,12 @@
+.arc{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;cursor:grab;overscroll-behavior-x:contain}
+.arc::-webkit-scrollbar{display:none}
+.arc img,.arc img:nth-child(n){display:block;flex:0 0 calc((100% - 48px)/5);min-width:0;animation:none;user-select:none}
+.arc:hover img{filter:none}
+.arc.drag{cursor:grabbing;scroll-snap-type:none}
+@media(max-width:850px){
+.arc img,.arc img:nth-child(n){flex-basis:72%;height:380px}
+.hero{padding-top:130px}
+.wrap{padding-block:56px}
+.filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.filters button{flex:none}
+}

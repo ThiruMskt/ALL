@@ -1,0 +1,20 @@
+:root{--slate:#1b1713;--stone:#f7f2ea;--ink:#2a241e;--silver:#6f665c;--teak:#8a6a48}
+h1,h2,h3,.list button,.grid button,.stats b{font-family:'Instrument Serif',serif}
+h1{font-size:clamp(2.8rem,7vw,6rem);line-height:1}h2{font-size:clamp(2.3rem,4.6vw,3.8rem);line-height:1.05}
+header{color:var(--ink)}header.solid,header.open,nav{background:var(--stone)}@media(min-width:851px){nav{background:none}}
+.brand{font:400 2rem 'Instrument Serif',serif}#menu{color:var(--ink);border-color:#0004}
+.btn{border-radius:40px;background:var(--slate);color:#fff}
+.hero{color:var(--ink);background:repeating-linear-gradient(90deg,#8a6a4814 0 1px,transparent 1px 90px),repeating-linear-gradient(12deg,#8a6a4810 0 1px,transparent 1px 70px),var(--stone)}
+.about{position:relative;text-align:center;padding:130px 24px;max-width:1200px;margin:auto}
+.about h2,.about p{max-width:640px;margin-inline:auto}.about p{margin-block:0 24px}.about a{border-bottom:1px solid}
+.about img{position:absolute;width:150px;height:110px;object-fit:cover}
+.about img:nth-of-type(1){left:6%;top:70px}.about img:nth-of-type(2){left:2%;bottom:50px;width:200px;height:150px}
+.about img:nth-of-type(3){right:4%;top:45%}.about img:nth-of-type(4){right:0;bottom:30px;width:180px;height:130px}
+figure img{border-radius:0}
+.process,footer{background:var(--slate);color:#d8cfc3}
+.stats,#reviews{text-align:left}.quote{background:#fff;border:0}
+footer{display:block;padding:80px 5vw 30px}.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;border-block:1px solid #fff2;padding:30px 0}
+footer strong{display:block;color:#fff;font:600 clamp(4rem,17vw,15rem)/1.1 Manrope,sans-serif}
+@media(max-width:1000px){.about img{display:none}.cols{grid-template-columns:1fr}}
+.brand img{height:64px;width:auto}
+footer .foot-logo{width:min(560px,90%);height:auto;margin:40px 0 20px}
