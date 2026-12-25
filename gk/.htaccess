@@ -1,0 +1,35 @@
+# ---------------------------------------------------------------
+#  GK Interior - Apache (localhost / any Apache host)
+#  Vercel does NOT read .htaccess - it uses vercel.json (same rules)
+# ---------------------------------------------------------------
+Options -Indexes
+DirectoryIndex index.html
+RewriteEngine On
+RewriteBase /
+
+# 1) Only ONE canonical URL per page: /index.html -> /
+RewriteCond %{THE_REQUEST} \s/[\w./-]*index\.html[\s?] [NC]
+RewriteRule ^(.*)index\.html$ /$1 [R=301,L]
+
+# 2) /gkvN  ->  /gkvN/   (folder URL with trailing slash)
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^(gkv[123])$ /$1/ [R=301,L]
+
+# 3) extension-less: /gkvN/anything -> .html (keeps deep links working)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(gkv[123])/(.+)$ $1/$2.html [L]
+
+# 4) security / caching
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/jpeg  "access plus 1 year"
+  ExpiresByType image/png   "access plus 1 year"
+  ExpiresByType image/webp  "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType text/css    "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+</IfModule>
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml
+</IfModule>

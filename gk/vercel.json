@@ -1,1 +1,23 @@
-{ "trailingSlash": true }
+{
+  "trailingSlash": true,
+  "redirects": [
+    { "source": "/index.html",        "destination": "/",       "permanent": true },
+    { "source": "/gkv1/index.html",   "destination": "/gkv1/",  "permanent": true },
+    { "source": "/gkv2/index.html",   "destination": "/gkv2/",  "permanent": true },
+    { "source": "/gkv3/index.html",   "destination": "/gkv3/",  "permanent": true }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)\\.(jpg|jpeg|png|webp|svg|ico)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+      ]
+    }
+  ]
+}
