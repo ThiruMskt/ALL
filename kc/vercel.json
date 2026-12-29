@@ -1,3 +1,6 @@
 {
-  "trailingSlash": true
+  "trailingSlash": true,
+  "redirects": [
+    { "source": "/web/:path*", "destination": "/web1/:path*", "permanent": false }
+  ]
 }
