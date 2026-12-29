@@ -28,7 +28,7 @@
   if (calm || !hasG) { killPre(); }
   else {
     gsap.timeline({ onComplete: killPre })
-      .from('.pre-brand', { opacity: 0, y: 30, duration: .7 })
+      .from('.pre-logo', { opacity: 0, y: 30, duration: .7 })
       .from('.pre-cap', { opacity: 0, y: 10, duration: .45 }, '-=.3')
       .to('.pre-line i', { scaleX: 1, duration: .8, ease: 'power2.inOut' }, '-=.2')
       .to('.pre-in', { opacity: 0, y: -24, duration: .4 }, '+=.25')
