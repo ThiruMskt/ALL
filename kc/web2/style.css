@@ -448,3 +448,13 @@ body.lb-lock{overflow:hidden}
 }
 .hd:has(.mtg.on){z-index:230}
 @media (max-width:900px){.hd .mtg{margin-left:auto}}
+
+/* KC logo lockup */
+.brand{display:inline-flex;align-items:center;gap:10px;color:#f6f1e8}
+.brand img{height:44px;width:44px}
+.wm{display:flex;flex-direction:column;line-height:1.2}
+.wm b{font-family:var(--serif);font-weight:500;font-size:19px;white-space:nowrap}
+.wm small{font-size:10.5px;opacity:.7;white-space:nowrap}
+.pre-logo{display:block;width:96px;height:96px;margin:0 auto 16px}
+@media (max-width:420px){.wm small{display:none}.wm b{font-size:16px}.brand img{height:36px;width:36px}}
+.ft-brand .brand{margin-bottom:20px}

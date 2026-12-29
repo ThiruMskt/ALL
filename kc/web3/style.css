@@ -64,7 +64,12 @@ h1 em,h2 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-sp
   box-shadow:0 10px 34px rgba(22,19,15,.07);transition:box-shadow .35s var(--ease)}
 .hd.sc .hd-in{box-shadow:0 14px 44px rgba(22,19,15,.13)}
 .brand{display:inline-flex;align-items:center;flex-shrink:0}
-.brand img{height:38px;width:auto}
+.brand{gap:10px}
+.brand img{height:42px;width:42px}
+.wm{display:flex;flex-direction:column;line-height:1.15}
+.wm b{font-family:var(--disp);font-weight:500;font-size:17px;white-space:nowrap}
+.wm small{font-size:10.5px;opacity:.65;white-space:nowrap}
+@media (max-width:420px){.wm small{display:none}.wm b{font-size:15px}.brand img{height:36px;width:36px}}
 .lnk{display:flex;gap:clamp(14px,2vw,30px);margin-left:12px}
 .lnk a{position:relative;font-family:var(--disp);font-size:12.5px;font-weight:500;
   letter-spacing:.1em;text-transform:uppercase;padding:9px 2px;color:var(--ink-2)}
@@ -367,7 +372,8 @@ h1 em,h2 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-sp
 .ft{background:var(--ink);color:var(--paper);overflow:hidden}
 .ft-top{max-width:var(--max);margin:0 auto;padding:clamp(50px,7vw,80px) var(--pad) 26px;
   display:grid;grid-template-columns:1fr 1.5fr;gap:40px}
-.ft-brand img{height:44px;width:auto;margin-bottom:18px}
+.ft-brand .brand{margin-bottom:18px;color:#f6f1e8}
+.ft-brand .brand img{height:56px;width:56px}
 .ft-brand p{color:rgba(246,241,232,.6);font-size:14.5px}
 .ft-nav{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
 .ft-nav h4{font-family:var(--disp);font-size:10.5px;font-weight:500;letter-spacing:.22em;
@@ -442,3 +448,11 @@ h1 em,h2 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-sp
   .wa{width:50px;height:50px;right:14px;bottom:14px}
 }
 .hd:has(.mtg.on){z-index:230}
+
+/* loading screen: CSS only, so it clears even if JS fails */
+.ld{position:fixed;inset:0;z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
+  background:#0d0b09;color:#f6f1e8;font-family:var(--disp);font-size:20px;animation:ld-out .5s ease 1.3s forwards}
+.ld img{width:110px;height:110px;animation:ld-in .8s ease both}
+@keyframes ld-in{from{opacity:0;transform:scale(.85)}}
+@keyframes ld-out{to{opacity:0;visibility:hidden}}
+@media (prefers-reduced-motion:reduce){.ld{display:none}}
