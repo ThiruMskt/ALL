@@ -1,0 +1,11 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/login", "destination": "/", "permanent": false },
+    { "source": "/photo_admin.html", "destination": "/admin", "permanent": false },
+    { "source": "/photo_staff.html", "destination": "/staff", "permanent": false },
+    { "source": "/photo_client.html", "destination": "/client", "permanent": false },
+    { "source": "/photo.html", "destination": "/web", "permanent": false }
+  ]
+}

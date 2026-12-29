@@ -3,10 +3,10 @@
   const logo = document.querySelector('.top-bar .logo, #app .logo');
   if (logo) logo.insertAdjacentHTML('afterbegin','<img class="ff-mark" src="assets/logo.svg" alt="">');
   const el = (tag, cls, html) => { const e=document.createElement(tag); e.className=cls; e.innerHTML=html; return e; };
-  if (!need) { const a=el('a','ff-login','Login'); a.href='login.html'; document.body.append(a); return; }
+  if (!need) { const a=el('a','ff-login','Login'); a.href='./'; document.body.append(a); return; }
   let role; try { role = sessionStorage.getItem('ff_role'); } catch(e) {}
-  if (role !== need) { location.replace('login.html'); return; }
-  const logout = () => { try{sessionStorage.removeItem('ff_role')}catch(e){} location.href='login.html'; };
+  if (role !== need) { location.replace('./'); return; }
+  const logout = () => { try{sessionStorage.removeItem('ff_role')}catch(e){} location.href='./'; };
   document.addEventListener('click', e => { if (e.target.textContent.trim()==='Sign Out') logout(); });
 
   const [initials, name, title, profile] = {

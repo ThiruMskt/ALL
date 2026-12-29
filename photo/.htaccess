@@ -1,0 +1,14 @@
+# For XAMPP / Apache only. Vercel ignores this file and uses vercel.json.
+Options -Indexes -MultiViews
+DirectoryIndex index.html
+RewriteEngine On
+
+# /admin.html -> /admin
+RewriteCond %{THE_REQUEST} \s/+[^?\s]*\.html[\s?]
+RewriteCond %{REQUEST_URI} ^(.*?)(?:index)?\.html$
+RewriteRule ^ %1 [R=302,L]
+
+# /admin -> admin.html
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.+?)/?$ $1.html [L]

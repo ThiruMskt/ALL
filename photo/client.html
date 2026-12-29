@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="description" content="View photos, approve edits and track payments.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FrameFlow">
+<meta property="og:title" content="FrameFlow — My Wedding">
+<meta property="og:description" content="View photos, approve edits and track payments.">
+<meta property="og:url" content="https://studio-frameflow.vercel.app/client">
+<meta property="og:image" content="https://studio-frameflow.vercel.app/assets/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>FrameFlow — My Wedding</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Jost:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #fdf9f4;
+  --surface: #ffffff;
+  --surface2: #f7f2eb;
+  --surface3: #ede8df;
+  --border: rgba(180,140,80,0.15);
+  --border-strong: rgba(180,140,80,0.3);
+  --gold: #b8922a;
+  --gold-light: #d4af64;
+  --gold-dim: rgba(184,146,42,0.2);
+  --rose: #c4706a;
+  --rose-dim: rgba(196,112,106,0.12);
+  --text: #2c2118;
+  --text-muted: rgba(44,33,24,0.55);
+  --text-faint: rgba(44,33,24,0.28);
+  --green: #3a8c6e;
+  --green-dim: rgba(58,140,110,0.1);
+  --amber: #c07a20;
+  --amber-dim: rgba(192,122,32,0.1);
+  --red: #b84040;
+  --blue: #3a6ea8;
+  --nav-h: 70px;
+  --header-h: 62px;
+  --radius: 18px;
+  --radius-sm: 12px;
+  --shadow: 0 2px 20px rgba(44,33,24,0.08);
+  --shadow-lg: 0 8px 40px rgba(44,33,24,0.14);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:'Jost',sans-serif;}
+#app{display:flex;flex-direction:column;height:100dvh;max-width:430px;margin:0 auto;position:relative;overflow:hidden;background:var(--bg);}
+
+/* TOP BAR */
+.top-bar{height:var(--header-h);min-height:var(--header-h);display:flex;align-items:center;justify-content:space-between;padding:0 20px;border-bottom:1px solid var(--border);background:rgba(253,249,244,0.96);backdrop-filter:blur(20px);position:sticky;top:0;z-index:100;}
+.logo{font-family:'Playfair Display',serif;font-size:20px;font-weight:500;color:var(--gold);letter-spacing:0.3px;}
+.logo span{color:var(--text-muted);font-style:italic;font-weight:400;}
+.icon-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--border);background:var(--surface);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;box-shadow:var(--shadow);}
+.icon-btn:active{transform:scale(.92);}
+.icon-btn svg{width:17px;height:17px;stroke:var(--text-muted);fill:none;}
+.notif-dot{position:absolute;top:7px;right:7px;width:7px;height:7px;border-radius:50%;background:var(--rose);border:1.5px solid var(--bg);}
+
+/* PAGES */
+.pages{flex:1;overflow:hidden;position:relative;}
+.page{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding-bottom:calc(var(--nav-h)+20px);display:none;}
+.page.active{display:block;}
+.page::-webkit-scrollbar{width:2px;}
+.page::-webkit-scrollbar-thumb{background:var(--gold-dim);border-radius:4px;}
+
+/* BOTTOM NAV */
+.bottom-nav{height:var(--nav-h);min-height:var(--nav-h);display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--border);background:rgba(253,249,244,0.97);backdrop-filter:blur(30px);position:sticky;bottom:0;z-index:100;padding-bottom:env(safe-area-inset-bottom,0);}
+.nav-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;transition:all .2s;position:relative;}
+.nav-item:active{transform:scale(.9);}
+.nav-item svg{width:22px;height:22px;stroke:var(--text-faint);fill:none;stroke-width:1.5;transition:all .2s;}
+.nav-item .nl{font-size:9px;font-weight:600;letter-spacing:.5px;color:var(--text-faint);text-transform:uppercase;transition:all .2s;}
+.nav-item.active svg{stroke:var(--gold);}
+.nav-item.active .nl{color:var(--gold);}
+.nav-item.active::after{content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:28px;height:2.5px;background:var(--gold);border-radius:2px 2px 0 0;}
+
+/* SHARED COMPONENTS */
+.pad{padding:20px;}
+.section-hero{margin-bottom:22px;}
+.section-hero .sh-eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:1.2px;color:var(--gold);font-weight:600;margin-bottom:6px;}
+.section-hero .sh-title{font-family:'Playfair Display',serif;font-size:30px;font-weight:400;color:var(--text);line-height:1.15;}
+.section-hero .sh-title em{font-style:italic;color:var(--gold);}
+.section-hero .sh-sub{font-size:13px;color:var(--text-muted);margin-top:6px;}
+.gold-rule{width:36px;height:1.5px;background:linear-gradient(90deg,var(--gold),transparent);margin:14px 0;}
+
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin-bottom:14px;box-shadow:var(--shadow);}
+.card-inset{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px;margin-bottom:10px;}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;}
+.badge-gold{background:rgba(184,146,42,0.1);color:var(--gold);border:1px solid var(--gold-dim);}
+.badge-green{background:var(--green-dim);color:var(--green);border:1px solid rgba(58,140,110,0.2);}
+.badge-rose{background:var(--rose-dim);color:var(--rose);border:1px solid rgba(196,112,106,0.2);}
+.badge-amber{background:var(--amber-dim);color:var(--amber);border:1px solid rgba(192,122,32,0.2);}
+.badge-blue{background:rgba(58,110,168,0.08);color:var(--blue);border:1px solid rgba(58,110,168,0.2);}
+.badge-gray{background:var(--surface2);color:var(--text-muted);border:1px solid var(--border);}
+
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:14px 20px;border-radius:var(--radius-sm);font-size:13px;font-weight:600;cursor:pointer;border:none;transition:all .2s;font-family:'Jost',sans-serif;letter-spacing:.2px;}
+.btn:active{transform:scale(.96);}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold-light));color:#fff;box-shadow:0 4px 16px rgba(184,146,42,0.3);}
+.btn-rose{background:linear-gradient(135deg,var(--rose),#d4857f);color:#fff;}
+.btn-outline{background:transparent;border:1.5px solid var(--border-strong);color:var(--text-muted);}
+.btn-full{width:100%;}
+.btn-sm{padding:9px 14px;font-size:12px;border-radius:9px;}
+
+.progress-wrap{margin:8px 0;}
+.progress-track{height:5px;background:var(--surface3);border-radius:5px;overflow:hidden;}
+.progress-fill{height:100%;border-radius:5px;background:linear-gradient(90deg,var(--gold),var(--gold-light));transition:width .6s ease;}
+
+.tab-row{display:flex;gap:3px;background:var(--surface2);border-radius:12px;padding:3px;margin-bottom:18px;border:1px solid var(--border);}
+.tab{flex:1;text-align:center;padding:9px 4px;border-radius:9px;font-size:11px;font-weight:600;color:var(--text-muted);cursor:pointer;transition:all .2s;letter-spacing:.2px;}
+.tab.active{background:var(--surface);color:var(--gold);box-shadow:var(--shadow);}
+
+.list-row{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--border);}
+.list-row:last-child{border-bottom:none;}
+.list-row:active{opacity:.7;}
+.list-row-info{flex:1;min-width:0;}
+.list-row-info .n{font-size:14px;font-weight:500;color:var(--text);margin-bottom:2px;}
+.list-row-info .s{font-size:12px;color:var(--text-muted);}
+
+.timeline{position:relative;padding-left:22px;}
+.timeline::before{content:'';position:absolute;left:7px;top:4px;bottom:4px;width:1px;background:linear-gradient(180deg,var(--gold-dim),transparent);}
+.tl-item{position:relative;margin-bottom:20px;}
+.tl-item::before{content:'';position:absolute;left:-18px;top:5px;width:8px;height:8px;border-radius:50%;background:var(--surface2);border:2px solid var(--border-strong);}
+.tl-item.done::before{background:var(--gold);border-color:var(--gold);}
+.tl-item.active::before{background:var(--surface);border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-dim);}
+.tl-time{font-size:10px;color:var(--gold);font-family:'DM Mono',monospace;font-weight:500;margin-bottom:3px;}
+.tl-title{font-size:13px;font-weight:600;color:var(--text);margin-bottom:2px;}
+.tl-sub{font-size:11px;color:var(--text-muted);line-height:1.5;}
+
+/* PHOTO GRID */
+.photo-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px;border-radius:var(--radius-sm);overflow:hidden;margin-bottom:14px;}
+.photo-cell{aspect-ratio:1;background:var(--surface3);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;position:relative;overflow:hidden;}
+.photo-cell:active{opacity:.8;}
+.photo-cell .emoji{font-size:28px;}
+.photo-cell .select-ring{position:absolute;inset:0;border:3px solid var(--gold);opacity:0;transition:all .2s;}
+.photo-cell.selected .select-ring{opacity:1;}
+.photo-cell.selected::after{content:'✓';position:absolute;top:4px;right:4px;width:20px;height:20px;border-radius:50%;background:var(--gold);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;}
+.photo-cell.selected::after{display:flex;}
+
+/* SUBPAGE */
+.subpage{position:fixed;inset:0;background:var(--bg);z-index:200;transform:translateX(100%);transition:transform .32s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;max-width:430px;left:50%;margin-left:-215px;}
+@media(max-width:430px){.subpage{left:0;margin-left:0;}}
+.subpage.open{transform:translateX(0);}
+.sp-header{height:var(--header-h);display:flex;align-items:center;padding:0 16px;gap:12px;border-bottom:1px solid var(--border);background:var(--bg);flex-shrink:0;}
+.sp-back{width:36px;height:36px;border-radius:50%;border:1px solid var(--border);background:var(--surface);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;box-shadow:var(--shadow);}
+.sp-back:active{transform:scale(.9);}
+.sp-title{flex:1;font-size:15px;font-weight:600;color:var(--text);}
+.sp-content{flex:1;overflow-y:auto;padding:20px;padding-bottom:30px;}
+.sp-content::-webkit-scrollbar{width:2px;}
+.sp-content::-webkit-scrollbar-thumb{background:var(--gold-dim);}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(44,33,24,0.5);z-index:300;opacity:0;pointer-events:none;transition:opacity .25s;display:flex;align-items:flex-end;justify-content:center;}
+.modal-overlay.open{opacity:1;pointer-events:all;}
+.modal{background:var(--surface);border-radius:24px 24px 0 0;width:100%;max-width:430px;padding:24px;border-top:1px solid var(--border);transform:translateY(100%);transition:transform .3s cubic-bezier(.4,0,.2,1);max-height:88vh;overflow-y:auto;box-shadow:0 -8px 40px rgba(44,33,24,0.15);}
+.modal-overlay.open .modal{transform:translateY(0);}
+.modal-handle{width:38px;height:4px;border-radius:4px;background:var(--surface3);margin:0 auto 20px;}
+.modal-title{font-family:'Playfair Display',serif;font-size:24px;color:var(--text);margin-bottom:4px;}
+.modal-sub{font-size:12px;color:var(--text-muted);margin-bottom:20px;}
+
+.input-group{margin-bottom:15px;}
+.input-group label{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.9px;color:var(--text-muted);margin-bottom:7px;font-weight:600;}
+.input-field{width:100%;background:var(--surface2);border:1.5px solid var(--border);border-radius:var(--radius-sm);padding:13px 14px;font-size:14px;font-family:'Jost',sans-serif;color:var(--text);outline:none;transition:all .2s;}
+.input-field:focus{border-color:var(--gold-dim);box-shadow:0 0 0 3px rgba(184,146,42,.08);}
+textarea.input-field{resize:none;}
+
+.toast{position:fixed;top:72px;left:50%;transform:translateX(-50%) translateY(-16px);background:var(--text);border-radius:12px;padding:12px 20px;font-size:13px;color:#fff;opacity:0;transition:all .3s;z-index:500;white-space:nowrap;box-shadow:var(--shadow-lg);pointer-events:none;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* HERO WEDDING BANNER */
+.wedding-hero{margin-bottom:22px;padding:24px 20px;background:linear-gradient(145deg,#fff9f0,#fdf4e8);border:1px solid var(--border);border-radius:22px;position:relative;overflow:hidden;box-shadow:var(--shadow);}
+.wedding-hero::before{content:'';position:absolute;top:-30px;right:-30px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(184,146,42,.1),transparent);}
+.wedding-hero::after{content:'💍';position:absolute;bottom:14px;right:18px;font-size:32px;opacity:.25;}
+.wh-names{font-family:'Playfair Display',serif;font-size:34px;font-weight:400;line-height:1.1;color:var(--text);margin-bottom:8px;}
+.wh-names em{font-style:italic;color:var(--gold);}
+.wh-date{font-size:12px;color:var(--gold);font-family:'DM Mono',monospace;font-weight:500;margin-bottom:14px;}
+.wh-days{display:flex;gap:10px;}
+.wh-day-chip{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:8px 12px;text-align:center;box-shadow:var(--shadow);}
+.wh-day-chip .dc-num{font-family:'Playfair Display',serif;font-size:22px;font-weight:500;color:var(--gold);line-height:1;}
+.wh-day-chip .dc-label{font-size:9px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.6px;margin-top:2px;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+.fade-up{animation:fadeUp .35s ease both;}
+
+@keyframes ring-pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.06);}}
+.pulse-ring{animation:ring-pulse 2s ease-in-out infinite;}
+
+/* STAR RATING */
+.stars{display:flex;gap:3px;}
+.star{font-size:20px;cursor:pointer;transition:transform .15s;}
+.star:active{transform:scale(1.3);}
+.star.lit{color:var(--gold);}
+.star.dim{color:var(--surface3);}
+
+/* SCROLL ROW */
+.scroll-row{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;margin-bottom:16px;}
+.scroll-row::-webkit-scrollbar{height:0;}
+
+/* DELIVERY ITEM */
+.delivery-item{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:12px;box-shadow:var(--shadow);cursor:pointer;transition:all .2s;}
+.delivery-item:active{transform:scale(.98);}
+.di-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}
+.di-meta{font-size:10px;color:var(--text-muted);font-family:'DM Mono',monospace;margin-top:3px;}
+
+/* CHAT BUBBLE */
+.chat-wrap{display:flex;flex-direction:column;gap:10px;margin-bottom:16px;}
+.bubble{max-width:80%;padding:12px 14px;border-radius:16px;font-size:13px;line-height:1.5;}
+.bubble.from-studio{background:var(--surface2);border:1px solid var(--border);border-radius:16px 16px 16px 4px;color:var(--text);align-self:flex-start;}
+.bubble.from-me{background:linear-gradient(135deg,var(--gold),var(--gold-light));color:#fff;border-radius:16px 16px 4px 16px;align-self:flex-end;}
+.bubble .btime{font-size:9px;opacity:.6;margin-top:4px;font-family:'DM Mono',monospace;}
+
+/* APPROVAL PHOTO */
+.approval-photo{background:var(--surface2);border:2px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:10px;cursor:pointer;transition:all .2s;}
+.approval-photo:active{opacity:.85;}
+.approval-photo .ap-img{height:160px;display:flex;align-items:center;justify-content:center;font-size:64px;background:linear-gradient(135deg,#fdf4e8,#f5ede0);}
+.approval-photo .ap-info{padding:12px 14px;}
+.approval-photo .ap-actions{display:flex;gap:8px;padding:0 14px 12px;}
+
+/* INPUT CHIP */
+.input-chip-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;}
+.input-chip{padding:7px 14px;border-radius:20px;border:1.5px solid var(--border);font-size:12px;color:var(--text-muted);cursor:pointer;transition:all .2s;background:var(--surface);}
+.input-chip:active{transform:scale(.95);}
+.input-chip.selected{background:var(--gold-dim);border-color:var(--gold);color:var(--gold);font-weight:600;}
+</style>
+<link rel="icon" href="assets/logo.svg">
+<link rel="stylesheet" href="assets/responsive.css">
+<link rel="stylesheet" href="assets/theme.css">
+</head>
+<body class="ff ff-client" data-role="client">
+<div id="app">
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <div class="logo">Frame<span>Flow</span></div>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <div class="icon-btn" style="position:relative" onclick="showToast('🔔 2 new updates from your studio')">
+        <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <div class="notif-dot"></div>
+      </div>
+      <div class="icon-btn" onclick="openSubpage('account-sp')">
+        <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="pages">
+
+    <!-- ========= HOME PAGE ========= -->
+    <div class="page active" id="page-home">
+      <div class="pad">
+        <!-- Wedding Hero -->
+        <div class="wedding-hero fade-up">
+          <div class="wh-names"><em>Priya</em> &<br>Karthik</div>
+          <div class="wh-date">📅 01–03 JUNE 2025 · TAJ COROMANDEL, CHENNAI</div>
+          <div class="wh-days">
+            <div class="wh-day-chip"><div class="dc-num">27</div><div class="dc-label">Days Left</div></div>
+            <div class="wh-day-chip"><div class="dc-num">3</div><div class="dc-label">Events</div></div>
+            <div class="wh-day-chip"><div class="dc-num">65%</div><div class="dc-label">Edited</div></div>
+          </div>
+        </div>
+
+        <!-- Overall Progress -->
+        <div class="card fade-up">
+          <div style="font-size:11px;text-transform:uppercase;letter-spacing:.9px;color:var(--text-muted);font-weight:600;margin-bottom:14px">Your Studio Progress</div>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:5px;"><span style="font-size:12px;color:var(--text-muted)">Photo Editing</span><span style="font-size:12px;font-weight:600;color:var(--gold)">65%</span></div>
+              <div class="progress-track"><div class="progress-fill" style="width:65%"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:5px;"><span style="font-size:12px;color:var(--text-muted)">Highlight Video</span><span style="font-size:12px;font-weight:600;color:var(--gold)">80%</span></div>
+              <div class="progress-track"><div class="progress-fill" style="width:80%"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:5px;"><span style="font-size:12px;color:var(--text-muted)">Wedding Film</span><span style="font-size:12px;font-weight:600;color:var(--gold)">40%</span></div>
+              <div class="progress-track"><div class="progress-fill" style="width:40%"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:5px;"><span style="font-size:12px;color:var(--text-muted)">Album Design</span><span style="font-size:12px;font-weight:600;color:var(--amber)">Pending selection</span></div>
+              <div class="progress-track"><div class="progress-fill" style="width:10%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action required -->
+        <div class="card fade-up" style="background:linear-gradient(135deg,#fff8f0,#fef2e8);border-color:rgba(184,146,42,0.25);">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+            <div style="font-size:22px" class="pulse-ring">⚡</div>
+            <div>
+              <div style="font-size:13px;font-weight:700;color:var(--text);">Action Required</div>
+              <div style="font-size:11px;color:var(--text-muted);">2 things need your attention</div>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div class="card-inset" style="cursor:pointer;" onclick="goPage('photos')">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <div style="font-size:18px;">📸</div>
+                <div style="flex:1;"><div style="font-size:13px;font-weight:500;color:var(--text);">Select album photos</div><div style="font-size:11px;color:var(--text-muted);">Choose 80 photos for your 50-page album</div></div>
+                <svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:var(--gold);fill:none;flex-shrink:0;"><polyline points="9 18 15 12 9 6"/></svg>
+              </div>
+            </div>
+            <div class="card-inset" style="cursor:pointer;" onclick="goPage('payments')">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <div style="font-size:18px;">💳</div>
+                <div style="flex:1;"><div style="font-size:13px;font-weight:500;color:var(--text);">Balance payment due</div><div style="font-size:11px;color:var(--text-muted);">₹45,000 remaining before delivery</div></div>
+                <svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:var(--gold);fill:none;flex-shrink:0;"><polyline points="9 18 15 12 9 6"/></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Upcoming -->
+        <div style="font-size:11px;text-transform:uppercase;letter-spacing:.9px;color:var(--text-muted);font-weight:600;margin-bottom:12px;">Your Event Timeline</div>
+        <div class="card fade-up">
+          <div class="timeline">
+            <div class="tl-item done">
+              <div class="tl-time">May 30 · 6:00 PM</div>
+              <div class="tl-title">Mehendi Ceremony ✓</div>
+              <div class="tl-sub">Completed · 320 photos taken</div>
+            </div>
+            <div class="tl-item done">
+              <div class="tl-time">May 31 · 10:00 AM</div>
+              <div class="tl-title">Haldi Ceremony ✓</div>
+              <div class="tl-sub">Completed · 180 photos taken</div>
+            </div>
+            <div class="tl-item active">
+              <div class="tl-time">Jun 1 · 9:00 AM</div>
+              <div class="tl-title">Wedding Muhurtham → Upcoming</div>
+              <div class="tl-sub">Taj Coromandel · Full team arriving · Drone included</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-time">Jun 1 · 7:00 PM</div>
+              <div class="tl-title">Reception</div>
+              <div class="tl-sub">Grand Ballroom · LED setup confirmed</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-time">Jun 3 · 4:00 PM</div>
+              <div class="tl-title">Family Portraits</div>
+              <div class="tl-sub">Hotel Garden · 2 photographers</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Team intro -->
+        <div style="font-size:11px;text-transform:uppercase;letter-spacing:.9px;color:var(--text-muted);font-weight:600;margin-bottom:12px;">Your Photography Team</div>
+        <div class="card fade-up">
+          <div class="list-row">
+            <div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,rgba(184,146,42,.25),var(--surface3));display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--gold);font-size:15px;flex-shrink:0;">RK</div>
+            <div class="list-row-info"><div class="n">Ravi Kumar</div><div class="s">Lead Photographer · 6 years</div></div>
+            <div class="badge badge-gold">Lead</div>
+          </div>
+          <div class="list-row">
+            <div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,rgba(58,110,168,.15),var(--surface3));display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--blue);font-size:15px;flex-shrink:0;">MT</div>
+            <div class="list-row-info"><div class="n">Manoj T</div><div class="s">Videographer · Lead Film</div></div>
+            <div class="badge badge-blue">Video</div>
+          </div>
+          <div class="list-row">
+            <div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,rgba(58,140,110,.15),var(--surface3));display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--green);font-size:15px;flex-shrink:0;">SK</div>
+            <div class="list-row-info"><div class="n">Saran K</div><div class="s">Drone Operator</div></div>
+            <div class="badge badge-green">Drone</div>
+          </div>
+        </div>
+      </div>
+    </div><!-- /home -->
+
+    <!-- ========= PHOTOS PAGE ========= -->
+    <div class="page" id="page-photos">
+      <div class="pad">
+        <div class="section-hero">
+          <div class="sh-eyebrow">Gallery</div>
+          <div class="sh-title">Your <em>Moments</em></div>
+          <div class="sh-sub">Preview, download & select album photos</div>
+        </div>
+        <div class="gold-rule"></div>
+
+        <div class="tab-row">
+          <div class="tab active" onclick="switchTab(this)">All (650)</div>
+          <div class="tab" onclick="switchTab(this)">Selected</div>
+          <div class="tab" onclick="switchTab(this)">Favourites</div>
+        </div>
+
+        <!-- Album selection banner -->
+        <div class="card fade-up" style="background:linear-gradient(135deg,#fff5e8,#fef9f2);border-color:var(--border-strong);">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div style="font-size:28px;">📖</div>
+            <div style="flex:1;">
+              <div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:2px;">Album Photo Selection</div>
+              <div style="font-size:11px;color:var(--text-muted);">Select 80 photos for your 50-page album</div>
+              <div class="progress-wrap"><div class="progress-track"><div class="progress-fill" style="width:31%"></div></div><div style="font-size:10px;color:var(--text-muted);margin-top:3px;">25 of 80 selected</div></div>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:12px;">
+            <div class="btn btn-gold btn-sm" onclick="openSubpage('album-select-sp')" style="flex:1;">Open Album Selector</div>
+          </div>
+        </div>
+
+        <!-- Photo Sets -->
+        <div style="font-size:11px;text-transform:uppercase;letter-spacing:.9px;color:var(--text-muted);font-weight:600;margin-bottom:12px;">Mehendi Ceremony · 320 Photos</div>
+        <div class="photo-grid fade-up" id="photo-grid-1">
+          <div class="photo-cell" onclick="togglePhotoSelect(this,'photo-grid-1')"><div class="emoji">💃</div><div class="select-ring"></div></div>
+          <div class="photo-cell" onclick="togglePhotoSelect(this,'photo-grid-1')"><div class="emoji">🌸</div><div class="select-ring"></div></div>
+          <div class="photo-cell" onclick="togglePhotoSelect(this,'photo-grid-1')"><div class="emoji">👰</div><div class="select-ring"></div></div>
+          <div class="photo-cell" onclick="togglePhotoSelect(this,'photo-grid-1')"><div class="emoji">🎨</div><div class="select-ring"></div></div>
+          <div class="photo-cell" onclick="togglePhotoSelect(this,'photo-grid-1')"><div class="emoji">🌺</div><div class="select-ring"></div></div>
+          <div class="photo-cell" onclick="togglePhotoSelect(this,'photo-grid-1')"><div class="emoji">👨‍👩‍👧‍👦</div><div class="select-ring"></div></div>
+        </div>
+
+        <div style="font-size:11px;text-transform:uppercase;letter-spacing:.9px;color:var(--text-muted);font-weight:600;margin-bottom:12px;margin-top:4px;">Haldi Ceremony · 180 Photos</div>
+        <div class="photo-grid fade-up" id="photo-grid-2">
+          <div class="photo-cell" onclick="togglePhotoSelect(this,'photo-grid-2')"><div class="emoji">💛</div><div class="select-ring"></div></div>
+          <div class="photo-cell" onclick="togglePhotoSelect(this,'photo-grid-2')"><div class="emoji">🌼</div><div class="select-ring"></div></div>
+          <div class="photo-cell" onclick="togglePhotoSelect(this,'photo-grid-2')"><div class="emoji">😂</div><div class="select-ring"></div></div>
+          <div class="photo-cell" onclick="togglePhotoSelect(this,'photo-grid-2')"><div class="emoji">🤣</div><div class="select-ring"></div></div>
+          <div class="photo-cell" onclick="togglePhotoSelect(this,'photo-grid-2')"><div class="emoji">👨‍👩‍👦</div><div class="select-ring"></div></div>
+          <div class="photo-cell" onclick="togglePhotoSelect(this,'photo-grid-2')"><div class="emoji">🎊</div><div class="select-ring"></div></div>
+        </div>
+
+        <div style="margin-top:8px;">
+          <div class="btn btn-gold btn-full" onclick="showToast('✅ 7 photos added to selection!')">Add Selected to Album (7)</div>
+        </div>
+        <div style="height:10px;"></div>
+      </div>
+    </div><!-- /photos -->
+
+    <!-- ========= DELIVERY PAGE ========= -->
+    <div class="page" id="page-delivery">
+      <div class="pad">
+        <div class="section-hero">
+          <div class="sh-eyebrow">Deliverables</div>
+          <div class="sh-title">Your <em>Files</em></div>
+          <div class="sh-sub">Track, download & approve all deliverables</div>
+        </div>
+        <div class="gold-rule"></div>
+
+        <!-- Highlight Reel -->
+        <div class="delivery-item fade-up" onclick="openSubpage('video-preview-sp')">
+          <div style="display:flex;gap:14px;align-items:flex-start;">
+            <div class="di-icon" style="background:linear-gradient(135deg,#fff0e0,#fde8d0);">🎬</div>
+            <div style="flex:1;">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+                <div style="font-size:15px;font-weight:600;color:var(--text);">Highlight Reel</div>
+                <div class="badge badge-gold">Preview</div>
+              </div>
+              <div class="di-meta">5 min · 4K · H.264</div>
+              <div class="progress-wrap"><div class="progress-track"><div class="progress-fill" style="width:80%;"></div></div><div style="font-size:10px;color:var(--text-muted);margin-top:3px;">Editing 80% · Ready Jun 12</div></div>
+              <div style="display:flex;gap:8px;margin-top:10px;">
+                <div class="btn btn-outline btn-sm" onclick="event.stopPropagation();showToast('▶ Preview player opened')">▶ Preview</div>
+                <div class="btn btn-gold btn-sm" onclick="event.stopPropagation();showToast('👍 Approved! Studio notified')">Approve</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Wedding Film -->
+        <div class="delivery-item fade-up">
+          <div style="display:flex;gap:14px;align-items:flex-start;">
+            <div class="di-icon" style="background:linear-gradient(135deg,#e8f0ff,#d8e8ff);">📽</div>
+            <div style="flex:1;">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+                <div style="font-size:15px;font-weight:600;color:var(--text);">Full Wedding Film</div>
+                <div class="badge badge-amber">In Edit</div>
+              </div>
+              <div class="di-meta">~2 hrs · 4K · Color Graded</div>
+              <div class="progress-wrap"><div class="progress-track"><div class="progress-fill" style="width:40%;"></div></div><div style="font-size:10px;color:var(--text-muted);margin-top:3px;">Color grading · Ready Jun 20</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Edited Photos -->
+        <div class="delivery-item fade-up" onclick="openSubpage('photo-download-sp')">
+          <div style="display:flex;gap:14px;align-items:flex-start;">
+            <div class="di-icon" style="background:linear-gradient(135deg,#f0ffe8,#e8f5e0);">📸</div>
+            <div style="flex:1;">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+                <div style="font-size:15px;font-weight:600;color:var(--text);">Edited Gallery</div>
+                <div class="badge badge-gold">Partial</div>
+              </div>
+              <div class="di-meta">650 of 1,000 ready · JPEG + RAW</div>
+              <div class="progress-wrap"><div class="progress-track"><div class="progress-fill" style="width:65%;"></div></div><div style="font-size:10px;color:var(--text-muted);margin-top:3px;">650 photos ready to download</div></div>
+              <div style="margin-top:10px;">
+                <div class="btn btn-gold btn-sm" onclick="event.stopPropagation();showToast('📥 Downloading 650 photos...')">Download Ready Photos</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Instagram Reels -->
+        <div class="delivery-item fade-up">
+          <div style="display:flex;gap:14px;align-items:flex-start;">
+            <div class="di-icon" style="background:linear-gradient(135deg,#fce8f8,#f5d0f0);">📱</div>
+            <div style="flex:1;">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+                <div style="font-size:15px;font-weight:600;color:var(--text);">Instagram Reels</div>
+                <div class="badge badge-rose">Pending</div>
+              </div>
+              <div class="di-meta">3 reels · 9:16 · 30 sec each</div>
+              <div style="font-size:11px;color:var(--text-muted);margin-top:6px;">Will be delivered after highlight reel approval</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Album -->
+        <div class="delivery-item fade-up" onclick="goPage('photos')">
+          <div style="display:flex;gap:14px;align-items:flex-start;">
+            <div class="di-icon" style="background:linear-gradient(135deg,#fff8e8,#fdf0d0);">📖</div>
+            <div style="flex:1;">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+                <div style="font-size:15px;font-weight:600;color:var(--text);">Wedding Album</div>
+                <div class="badge badge-amber">Select Photos</div>
+              </div>
+              <div class="di-meta">50 pages · Premium print</div>
+              <div style="font-size:11px;color:var(--amber);margin-top:6px;font-weight:500;">⚠ Please select 80 photos to begin album design</div>
+              <div style="margin-top:10px;"><div class="btn btn-gold btn-sm" onclick="event.stopPropagation();goPage('photos')">Select Photos →</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div><!-- /delivery -->
+
+    <!-- ========= APPROVALS PAGE ========= -->
+    <div class="page" id="page-approvals">
+      <div class="pad">
+        <div class="section-hero">
+          <div class="sh-eyebrow">Review & Approve</div>
+          <div class="sh-title">Your <em>Feedback</em></div>
+          <div class="sh-sub">Approve edits, request revisions & rate deliverables</div>
+        </div>
+        <div class="gold-rule"></div>
+
+        <!-- Awaiting approval -->
+        <div style="font-size:11px;text-transform:uppercase;letter-spacing:.9px;color:var(--text-muted);font-weight:600;margin-bottom:12px;">Awaiting Your Approval (2)</div>
+
+        <div class="approval-photo fade-up">
+          <div class="ap-img">🎬</div>
+          <div class="ap-info">
+            <div style="font-size:15px;font-weight:600;color:var(--text);">Highlight Reel — V2</div>
+            <div style="font-size:11px;color:var(--text-muted);margin-top:3px;">5:24 min · Edited by Aditya J · Sent May 24</div>
+            <div style="font-size:12px;color:var(--text-muted);margin-top:8px;line-height:1.5;">"We've incorporated the changes you requested — the Baraat entry music has been updated and the color grade is warmer."</div>
+          </div>
+          <div class="ap-actions">
+            <div class="btn btn-green btn-sm" style="background:var(--green);color:#fff;flex:1;" onclick="showToast('✅ Highlight Reel approved! Thank you')">✓ Approve</div>
+            <div class="btn btn-outline btn-sm" style="flex:1;" onclick="openModal('revision-modal')">Request Revision</div>
+          </div>
+        </div>
+
+        <div class="approval-photo fade-up">
+          <div class="ap-img">📸</div>
+          <div class="ap-info">
+            <div style="font-size:15px;font-weight:600;color:var(--text);">Sample Edit Batch — Mehendi</div>
+            <div style="font-size:11px;color:var(--text-muted);margin-top:3px;">20 photos · Sample color tone · Sent May 22</div>
+            <div style="font-size:12px;color:var(--text-muted);margin-top:8px;line-height:1.5;">"Please review this sample batch and let us know if you'd like a warmer or cooler tone for the full gallery."</div>
+          </div>
+          <div class="ap-actions">
+            <div class="btn btn-green btn-sm" style="background:var(--green);color:#fff;flex:1;" onclick="showToast('✅ Tone approved — warm preset selected!')">✓ Love it!</div>
+            <div class="btn btn-outline btn-sm" style="flex:1;" onclick="openModal('tone-modal')">Adjust Tone</div>
+          </div>
+        </div>
+
+        <!-- Already Approved -->
+        <div style="font-size:11px;text-transform:uppercase;letter-spacing:.9px;color:var(--text-muted);font-weight:600;margin:16px 0 12px;">Previously Approved</div>
+        <div class="card fade-up">
+          <div class="list-row">
+            <div style="font-size:22px;">✅</div>
+            <div class="list-row-info"><div class="n">Highlight Reel V1</div><div class="s">Approved May 18 · "Revisions requested on music"</div></div>
+          </div>
+          <div class="list-row">
+            <div style="font-size:22px;">✅</div>
+            <div class="list-row-info"><div class="n">Contract & Package</div><div class="s">Approved May 1 · Digital signature completed</div></div>
+          </div>
+        </div>
+
+        <!-- Rate your experience -->
+        <div class="card fade-up" style="background:linear-gradient(135deg,#fffbf4,#fff8ed);">
+          <div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:4px;">Rate Your Experience So Far</div>
+          <div style="font-size:11px;color:var(--text-muted);margin-bottom:14px;">Share how your journey with us has been</div>
+          <div style="display:flex;justify-content:center;gap:8px;margin-bottom:14px;" id="star-rating">
+            <div class="star lit" onclick="setRating(1)">★</div>
+            <div class="star lit" onclick="setRating(2)">★</div>
+            <div class="star lit" onclick="setRating(3)">★</div>
+            <div class="star lit" onclick="setRating(4)">★</div>
+            <div class="star dim" onclick="setRating(5)">★</div>
+          </div>
+          <textarea class="input-field" rows="3" placeholder="Share your thoughts..."></textarea>
+          <div class="btn btn-gold btn-full" style="margin-top:12px;" onclick="showToast('⭐ Thank you for your feedback!')">Submit Review</div>
+        </div>
+      </div>
+    </div><!-- /approvals -->
+
+    <!-- ========= PAYMENTS PAGE ========= -->
+    <div class="page" id="page-payments">
+      <div class="pad">
+        <div class="section-hero">
+          <div class="sh-eyebrow">Payments</div>
+          <div class="sh-title">Your <em>Account</em></div>
+          <div class="sh-sub">Payment history, balance & invoices</div>
+        </div>
+        <div class="gold-rule"></div>
+
+        <!-- Payment Summary -->
+        <div class="card fade-up" style="background:linear-gradient(135deg,#1a1206,#0d180d);color:#fff;">
+          <div style="font-size:11px;text-transform:uppercase;letter-spacing:.9px;color:rgba(212,175,100,.6);font-weight:600;margin-bottom:6px;">Package Total</div>
+          <div style="font-family:'Playfair Display',serif;font-size:42px;font-weight:400;color:#f0e8dc;line-height:1;margin-bottom:16px;">₹1,25,000</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;">
+            <div style="background:rgba(255,255,255,.06);border-radius:12px;padding:12px;">
+              <div style="font-size:10px;color:rgba(240,232,220,.5);text-transform:uppercase;letter-spacing:.6px;margin-bottom:5px;">Paid</div>
+              <div style="font-family:'DM Mono',monospace;font-size:18px;color:#4caf91;font-weight:500;">₹80,000</div>
+            </div>
+            <div style="background:rgba(255,255,255,.06);border-radius:12px;padding:12px;">
+              <div style="font-size:10px;color:rgba(240,232,220,.5);text-transform:uppercase;letter-spacing:.6px;margin-bottom:5px;">Balance Due</div>
+              <div style="font-family:'DM Mono',monospace;font-size:18px;color:#f39c12;font-weight:500;">₹45,000</div>
+            </div>
+          </div>
+          <div style="height:5px;background:rgba(255,255,255,.1);border-radius:5px;overflow:hidden;margin-bottom:8px;"><div style="width:64%;height:100%;background:linear-gradient(90deg,#d4af64,#e8cc88);border-radius:5px;"></div></div>
+          <div style="font-size:11px;color:rgba(240,232,220,.4);">64% paid · Balance due before delivery</div>
+        </div>
+
+        <div class="btn btn-gold btn-full fade-up" onclick="openModal('pay-modal')" style="margin-bottom:14px;">Pay Balance ₹45,000</div>
+
+        <!-- Payment History -->
+        <div style="font-size:11px;text-transform:uppercase;letter-spacing:.9px;color:var(--text-muted);font-weight:600;margin-bottom:12px;">Payment History</div>
+        <div class="card fade-up">
+          <div class="list-row">
+            <div style="width:38px;height:38px;border-radius:10px;background:var(--green-dim);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;">✅</div>
+            <div class="list-row-info"><div class="n">Advance Payment</div><div class="s">May 1, 2025 · UPI · Ref: UPI82934</div></div>
+            <div style="text-align:right;flex-shrink:0;"><div style="font-family:'DM Mono',monospace;font-size:13px;font-weight:600;color:var(--green);">₹50,000</div><div style="font-size:10px;color:var(--text-muted);">Received</div></div>
+          </div>
+          <div class="list-row">
+            <div style="width:38px;height:38px;border-radius:10px;background:var(--green-dim);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;">✅</div>
+            <div class="list-row-info"><div class="n">2nd Instalment</div><div class="s">May 15, 2025 · Bank Transfer</div></div>
+            <div style="text-align:right;flex-shrink:0;"><div style="font-family:'DM Mono',monospace;font-size:13px;font-weight:600;color:var(--green);">₹30,000</div><div style="font-size:10px;color:var(--text-muted);">Received</div></div>
+          </div>
+          <div class="list-row" style="border-bottom:none;">
+            <div style="width:38px;height:38px;border-radius:10px;background:var(--amber-dim);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;">⏳</div>
+            <div class="list-row-info"><div class="n">Final Payment</div><div class="s">Due before delivery · Jun 10</div></div>
+            <div style="text-align:right;flex-shrink:0;"><div style="font-family:'DM Mono',monospace;font-size:13px;font-weight:600;color:var(--amber);">₹45,000</div><div style="font-size:10px;color:var(--text-muted);">Pending</div></div>
+          </div>
+        </div>
+
+        <!-- Package details -->
+        <div style="font-size:11px;text-transform:uppercase;letter-spacing:.9px;color:var(--text-muted);font-weight:600;margin-bottom:12px;">Package Breakdown</div>
+        <div class="card fade-up">
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;justify-content:space-between;"><span style="font-size:13px;color:var(--text-muted);">Photography (3 days)</span><span style="font-family:'DM Mono',monospace;font-size:13px;color:var(--text);">₹60,000</span></div>
+            <div style="display:flex;justify-content:space-between;"><span style="font-size:13px;color:var(--text-muted);">Videography (3 days)</span><span style="font-family:'DM Mono',monospace;font-size:13px;color:var(--text);">₹40,000</span></div>
+            <div style="display:flex;justify-content:space-between;"><span style="font-size:13px;color:var(--text-muted);">Drone (1 day)</span><span style="font-family:'DM Mono',monospace;font-size:13px;color:var(--text);">₹8,000</span></div>
+            <div style="display:flex;justify-content:space-between;"><span style="font-size:13px;color:var(--text-muted);">Wedding Album</span><span style="font-family:'DM Mono',monospace;font-size:13px;color:var(--text);">₹17,000</span></div>
+            <div style="height:1px;background:var(--border);"></div>
+            <div style="display:flex;justify-content:space-between;"><span style="font-size:14px;font-weight:700;color:var(--text);">Total</span><span style="font-family:'DM Mono',monospace;font-size:14px;font-weight:700;color:var(--gold);">₹1,25,000</span></div>
+          </div>
+        </div>
+
+        <div class="btn btn-outline btn-full" onclick="showToast('📄 Invoice downloaded as PDF')">Download Invoice PDF</div>
+      </div>
+    </div><!-- /payments -->
+
+    <!-- ========= CHAT PAGE ========= -->
+    <div class="page" id="page-chat">
+      <div class="pad">
+        <div class="section-hero">
+          <div class="sh-eyebrow">Studio Chat</div>
+          <div class="sh-title"><em>Messages</em></div>
+          <div class="sh-sub">Direct line to Arjun Mehta Photography</div>
+        </div>
+        <div class="gold-rule"></div>
+
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:10px;margin-bottom:18px;">
+          <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,rgba(184,146,42,.3),var(--surface3));display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--gold);font-size:13px;flex-shrink:0;">AM</div>
+          <div><div style="font-size:13px;font-weight:600;color:var(--text);">Arjun Mehta Photography</div><div style="font-size:11px;color:var(--green);">● Online · Usually replies in 2 hrs</div></div>
+        </div>
+
+        <div class="chat-wrap fade-up">
+          <div class="bubble from-studio">
+            Hi Priya! 😊 Welcome to your FrameFlow portal. I'm Arjun from the studio. We're so excited for your wedding!
+            <div class="btime">May 1 · 10:30 AM</div>
+          </div>
+          <div class="bubble from-me">
+            Thank you Arjun! We're super excited too. Quick question — can we get a preview of the Mehendi photos?
+            <div class="btime">May 1 · 11:05 AM</div>
+          </div>
+          <div class="bubble from-studio">
+            Absolutely! I've uploaded 40 sample edits from the Mehendi session to your gallery. Check the Photos tab 📸. Full gallery ready in 3-4 days!
+            <div class="btime">May 1 · 11:22 AM</div>
+          </div>
+          <div class="bubble from-me">
+            Wow they look amazing! 😍 Can you make them a little warmer in tone?
+            <div class="btime">May 1 · 2:14 PM</div>
+          </div>
+          <div class="bubble from-studio">
+            Of course! We'll apply a warm golden preset to the entire Mehendi gallery. The Approvals tab has a tone preview waiting for your sign-off.
+            <div class="btime">May 1 · 2:31 PM</div>
+          </div>
+          <div class="bubble from-me">
+            Perfect! Also, for the Highlight Reel, can you use the song "Enna Solla Pogirai"?
+            <div class="btime">May 2 · 9:00 AM</div>
+          </div>
+          <div class="bubble from-studio">
+            ❤️ Great choice! We've noted it. The V2 of the highlight reel is now ready in your Approvals tab with this track. Please review and approve!
+            <div class="btime">May 24 · 3:45 PM</div>
+          </div>
+        </div>
+
+        <!-- Quick Replies -->
+        <div style="font-size:11px;color:var(--text-muted);font-weight:500;margin-bottom:8px;">Quick Replies</div>
+        <div class="input-chip-row">
+          <div class="input-chip" onclick="showToast('💬 Sent: Looks great!')">Looks great! 👍</div>
+          <div class="input-chip" onclick="showToast('💬 Sent: When will it be ready?')">When will it be ready?</div>
+          <div class="input-chip" onclick="showToast('💬 Sent: Can we add more photos?')">Add more photos</div>
+        </div>
+
+        <div style="display:flex;gap:10px;margin-top:4px;">
+          <input class="input-field" placeholder="Type a message..." style="flex:1;padding:11px 14px;">
+          <div class="btn btn-gold btn-sm" onclick="showToast('💬 Message sent!')">
+            <svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:#fff;fill:none;"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </div>
+        </div>
+      </div>
+    </div><!-- /chat -->
+
+  </div><!-- /pages -->
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav">
+    <div class="nav-item active" id="nav-home" onclick="goPage('home')">
+      <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <div class="nl">Home</div>
+    </div>
+    <div class="nav-item" id="nav-photos" onclick="goPage('photos')">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+      <div class="nl">Photos</div>
+    </div>
+    <div class="nav-item" id="nav-delivery" onclick="goPage('delivery')">
+      <svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+      <div class="nl">Files</div>
+    </div>
+    <div class="nav-item" id="nav-approvals" onclick="goPage('approvals')">
+      <svg viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <div class="nl">Approve</div>
+    </div>
+    <div class="nav-item" id="nav-payments" onclick="goPage('payments')">
+      <svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+      <div class="nl">Pay</div>
+    </div>
+  </nav>
+</div>
+
+<!-- ===== SUBPAGES ===== -->
+
+<!-- Album Selector -->
+<div class="subpage" id="album-select-sp">
+  <div class="sp-header">
+    <div class="sp-back" onclick="closeSubpage('album-select-sp')"><svg viewBox="0 0 24 24" style="width:15px;height:15px;stroke:var(--text-muted);fill:none;"><polyline points="15 18 9 12 15 6"/></svg></div>
+    <div class="sp-title">Album Photo Selection</div>
+    <div class="badge badge-gold">25/80</div>
+  </div>
+  <div class="sp-content">
+    <div class="card" style="background:linear-gradient(135deg,#fff8ed,#fdf4e8);">
+      <div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:4px;">Select 80 photos for your 50-page album</div>
+      <div style="font-size:11px;color:var(--text-muted);margin-bottom:10px;">Tap photos to select. You've selected 25 of 80.</div>
+      <div class="progress-wrap"><div class="progress-track"><div class="progress-fill" style="width:31%;"></div></div><div style="font-size:10px;color:var(--text-muted);margin-top:3px;">25 selected</div></div>
+    </div>
+    <div style="font-size:11px;text-transform:uppercase;letter-spacing:.9px;color:var(--text-muted);font-weight:600;margin-bottom:10px;">Mehendi — 320 Photos</div>
+    <div class="photo-grid" id="album-grid">
+      <div class="photo-cell selected" onclick="togglePhotoSelect(this,'album-grid')"><div class="emoji">💃</div><div class="select-ring"></div></div>
+      <div class="photo-cell selected" onclick="togglePhotoSelect(this,'album-grid')"><div class="emoji">🌸</div><div class="select-ring"></div></div>
+      <div class="photo-cell" onclick="togglePhotoSelect(this,'album-grid')"><div class="emoji">👰</div><div class="select-ring"></div></div>
+      <div class="photo-cell" onclick="togglePhotoSelect(this,'album-grid')"><div class="emoji">🎨</div><div class="select-ring"></div></div>
+      <div class="photo-cell selected" onclick="togglePhotoSelect(this,'album-grid')"><div class="emoji">🌺</div><div class="select-ring"></div></div>
+      <div class="photo-cell" onclick="togglePhotoSelect(this,'album-grid')"><div class="emoji">👨‍👩‍👧‍👦</div><div class="select-ring"></div></div>
+      <div class="photo-cell" onclick="togglePhotoSelect(this,'album-grid')"><div class="emoji">💍</div><div class="select-ring"></div></div>
+      <div class="photo-cell" onclick="togglePhotoSelect(this,'album-grid')"><div class="emoji">🕌</div><div class="select-ring"></div></div>
+      <div class="photo-cell selected" onclick="togglePhotoSelect(this,'album-grid')"><div class="emoji">🥂</div><div class="select-ring"></div></div>
+    </div>
+    <div class="btn btn-gold btn-full" style="margin-top:8px;" onclick="showToast('✅ Selection saved! Studio will start album design.')">Confirm Selection</div>
+  </div>
+</div>
+
+<!-- Video Preview -->
+<div class="subpage" id="video-preview-sp">
+  <div class="sp-header">
+    <div class="sp-back" onclick="closeSubpage('video-preview-sp')"><svg viewBox="0 0 24 24" style="width:15px;height:15px;stroke:var(--text-muted);fill:none;"><polyline points="15 18 9 12 15 6"/></svg></div>
+    <div class="sp-title">Highlight Reel Preview</div>
+  </div>
+  <div class="sp-content">
+    <div style="background:var(--text);border-radius:var(--radius);height:200px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;cursor:pointer;position:relative;" onclick="showToast('▶ Playing highlight reel...')">
+      <div style="text-align:center;"><div style="font-size:56px;">🎬</div><div style="font-size:13px;color:rgba(240,232,220,.6);margin-top:8px;">Tap to Play</div></div>
+      <div style="position:absolute;bottom:14px;left:14px;right:14px;height:3px;background:rgba(255,255,255,.2);border-radius:3px;"><div style="width:35%;height:100%;background:var(--gold);border-radius:3px;"></div></div>
+    </div>
+    <div style="font-family:'Playfair Display',serif;font-size:22px;color:var(--text);margin-bottom:4px;">Highlight Reel — Version 2</div>
+    <div style="font-size:12px;color:var(--text-muted);margin-bottom:16px;">5:24 min · 4K · Music: Enna Solla Pogirai · Edited by Aditya J</div>
+    <div class="card-inset">
+      <div style="font-size:11px;color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px;">Studio Note</div>
+      <div style="font-size:12px;color:var(--text-muted);line-height:1.6;">"V2 includes the requested song change and a warmer color grade for the outdoor shots. The Baraat entry has been extended to 45 seconds as requested."</div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;">
+      <div class="btn btn-outline" onclick="openModal('revision-modal')">Request Changes</div>
+      <div class="btn btn-gold" onclick="showToast('✅ Approved! Next: Full film render begins');closeSubpage('video-preview-sp')">Approve ✓</div>
+    </div>
+  </div>
+</div>
+
+<!-- Photo Download -->
+<div class="subpage" id="photo-download-sp">
+  <div class="sp-header">
+    <div class="sp-back" onclick="closeSubpage('photo-download-sp')"><svg viewBox="0 0 24 24" style="width:15px;height:15px;stroke:var(--text-muted);fill:none;"><polyline points="15 18 9 12 15 6"/></svg></div>
+    <div class="sp-title">Download Gallery</div>
+  </div>
+  <div class="sp-content">
+    <div style="font-family:'Playfair Display',serif;font-size:24px;color:var(--text);margin-bottom:6px;">Edited Gallery</div>
+    <div style="font-size:12px;color:var(--text-muted);margin-bottom:20px;">650 photos ready · JPEG high resolution</div>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <div class="card-inset" style="cursor:pointer;" onclick="showToast('📥 Downloading Mehendi photos (320 · 2.1 GB)...')">
+        <div style="display:flex;align-items:center;gap:12px;"><div style="font-size:24px;">🌸</div><div style="flex:1;"><div style="font-size:13px;font-weight:600;color:var(--text);">Mehendi Ceremony</div><div style="font-size:11px;color:var(--text-muted);">320 photos · 2.1 GB · JPEG</div></div><div class="badge badge-green">Ready</div></div>
+      </div>
+      <div class="card-inset" style="cursor:pointer;" onclick="showToast('📥 Downloading Haldi photos (180 · 1.2 GB)...')">
+        <div style="display:flex;align-items:center;gap:12px;"><div style="font-size:24px;">💛</div><div style="flex:1;"><div style="font-size:13px;font-weight:600;color:var(--text);">Haldi Ceremony</div><div style="font-size:11px;color:var(--text-muted);">180 photos · 1.2 GB · JPEG</div></div><div class="badge badge-green">Ready</div></div>
+      </div>
+      <div class="card-inset">
+        <div style="display:flex;align-items:center;gap:12px;"><div style="font-size:24px;">💍</div><div style="flex:1;"><div style="font-size:13px;font-weight:600;color:var(--text);">Wedding Muhurtham</div><div style="font-size:11px;color:var(--text-muted);">Coming Jun 10</div></div><div class="badge badge-amber">Soon</div></div>
+      </div>
+    </div>
+    <div class="btn btn-gold btn-full" style="margin-top:14px;" onclick="showToast('📥 Downloading all 650 photos (3.3 GB)...')">Download All Ready Photos</div>
+  </div>
+</div>
+
+<!-- Account Subpage -->
+<div class="subpage" id="account-sp">
+  <div class="sp-header">
+    <div class="sp-back" onclick="closeSubpage('account-sp')"><svg viewBox="0 0 24 24" style="width:15px;height:15px;stroke:var(--text-muted);fill:none;"><polyline points="15 18 9 12 15 6"/></svg></div>
+    <div class="sp-title">My Account</div>
+  </div>
+  <div class="sp-content">
+    <div style="text-align:center;padding:14px 0 24px;">
+      <div style="width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,rgba(184,146,42,.2),var(--surface3));display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:26px;font-weight:700;color:var(--gold);border:2px solid var(--border);">PK</div>
+      <div style="font-family:'Playfair Display',serif;font-size:22px;color:var(--text);">Priya & Karthik</div>
+      <div style="font-size:12px;color:var(--text-muted);margin-top:4px;">Wedding · Jun 1–3, 2025</div>
+      <div style="font-size:12px;color:var(--gold);margin-top:4px;">priya.karthik@email.com</div>
+    </div>
+    <div class="card">
+      <div class="list-row"><div style="font-size:20px;margin-right:4px;">📸</div><div class="list-row-info"><div class="n">Event Details</div><div class="s">View full event information</div></div><div style="color:var(--text-faint);">›</div></div>
+      <div class="list-row" onclick="showToast('📞 Calling Arjun Mehta: +91 98400 11111')"><div style="font-size:20px;margin-right:4px;">📞</div><div class="list-row-info"><div class="n">Contact Studio</div><div class="s">Arjun Mehta · +91 98400 11111</div></div><div style="color:var(--text-faint);">›</div></div>
+      <div class="list-row" onclick="showToast('📱 WhatsApp opened')"><div style="font-size:20px;margin-right:4px;">💬</div><div class="list-row-info"><div class="n">WhatsApp Studio</div><div class="s">Quick direct message</div></div><div style="color:var(--text-faint);">›</div></div>
+      <div class="list-row" onclick="showToast('📄 Contract opened')"><div style="font-size:20px;margin-right:4px;">📄</div><div class="list-row-info"><div class="n">My Contract</div><div class="s">View package & terms</div></div><div style="color:var(--text-faint);">›</div></div>
+    </div>
+    <div class="btn btn-outline btn-full" onclick="showToast('👋 Logged out')">Sign Out</div>
+  </div>
+</div>
+
+<!-- ===== MODALS ===== -->
+
+<!-- Revision Request -->
+<div class="modal-overlay" id="revision-modal" onclick="closeModalOnOverlay(event,'revision-modal')">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Request Revision</div>
+    <div class="modal-sub">Tell us what you'd like changed</div>
+    <div class="input-group"><label>What needs to change?</label>
+      <div class="input-chip-row">
+        <div class="input-chip" onclick="toggleChip(this)">Music change</div>
+        <div class="input-chip" onclick="toggleChip(this)">Color tone</div>
+        <div class="input-chip selected" onclick="toggleChip(this)">Clip too long</div>
+        <div class="input-chip" onclick="toggleChip(this)">Add a scene</div>
+        <div class="input-chip" onclick="toggleChip(this)">Remove scene</div>
+        <div class="input-chip" onclick="toggleChip(this)">Sequence order</div>
+      </div>
+    </div>
+    <div class="input-group"><label>Describe in detail</label>
+      <textarea class="input-field" rows="4" placeholder="e.g. Please shorten the Baraat entry from 60 sec to 30 sec and add the varmala scene after it..."></textarea>
+    </div>
+    <div class="btn btn-gold btn-full" onclick="showToast('✅ Revision request sent to studio!');closeModal('revision-modal')">Send Revision Request</div>
+  </div>
+</div>
+
+<!-- Tone Modal -->
+<div class="modal-overlay" id="tone-modal" onclick="closeModalOnOverlay(event,'tone-modal')">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Choose Edit Tone</div>
+    <div class="modal-sub">Select your preferred color style for the full gallery</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px;">
+      <div class="card-inset" style="cursor:pointer;text-align:center;border:2px solid var(--gold);" onclick="showToast('☀️ Warm Golden tone selected!')">
+        <div style="font-size:32px;margin-bottom:6px;">☀️</div>
+        <div style="font-size:12px;font-weight:600;color:var(--gold);">Warm Golden</div>
+        <div style="font-size:10px;color:var(--text-muted);margin-top:2px;">Rich, golden hues</div>
+      </div>
+      <div class="card-inset" style="cursor:pointer;text-align:center;" onclick="showToast('🌿 Soft Natural tone selected!')">
+        <div style="font-size:32px;margin-bottom:6px;">🌿</div>
+        <div style="font-size:12px;font-weight:600;color:var(--green);">Soft Natural</div>
+        <div style="font-size:10px;color:var(--text-muted);margin-top:2px;">Clean, airy tones</div>
+      </div>
+      <div class="card-inset" style="cursor:pointer;text-align:center;" onclick="showToast('🎞 Film Classic tone selected!')">
+        <div style="font-size:32px;margin-bottom:6px;">🎞</div>
+        <div style="font-size:12px;font-weight:600;color:var(--blue);">Film Classic</div>
+        <div style="font-size:10px;color:var(--text-muted);margin-top:2px;">Vintage, timeless</div>
+      </div>
+      <div class="card-inset" style="cursor:pointer;text-align:center;" onclick="showToast('🖤 Dramatic Moody tone selected!')">
+        <div style="font-size:32px;margin-bottom:6px;">🖤</div>
+        <div style="font-size:12px;font-weight:600;color:var(--text);">Dramatic Moody</div>
+        <div style="font-size:10px;color:var(--text-muted);margin-top:2px;">Bold contrast</div>
+      </div>
+    </div>
+    <div class="btn btn-gold btn-full" onclick="showToast('✅ Tone preference saved!');closeModal('tone-modal')">Confirm Selection</div>
+  </div>
+</div>
+
+<!-- Pay Modal -->
+<div class="modal-overlay" id="pay-modal" onclick="closeModalOnOverlay(event,'pay-modal')">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Make Payment</div>
+    <div class="modal-sub">Balance due: ₹45,000</div>
+    <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:18px;">
+      <div class="card-inset" style="cursor:pointer;" onclick="showToast('📱 UPI payment initiated...')">
+        <div style="display:flex;align-items:center;gap:12px;"><div style="font-size:22px;">📱</div><div><div style="font-size:13px;font-weight:600;color:var(--text);">UPI Payment</div><div style="font-size:11px;color:var(--text-muted);">Google Pay, PhonePe, Paytm</div></div></div>
+      </div>
+      <div class="card-inset" style="cursor:pointer;" onclick="showToast('🏦 Bank transfer details shown')">
+        <div style="display:flex;align-items:center;gap:12px;"><div style="font-size:22px;">🏦</div><div><div style="font-size:13px;font-weight:600;color:var(--text);">Bank Transfer</div><div style="font-size:11px;color:var(--text-muted);">NEFT / IMPS / RTGS</div></div></div>
+      </div>
+      <div class="card-inset" style="cursor:pointer;" onclick="showToast('💳 Card payment page loading...')">
+        <div style="display:flex;align-items:center;gap:12px;"><div style="font-size:22px;">💳</div><div><div style="font-size:13px;font-weight:600;color:var(--text);">Card Payment</div><div style="font-size:11px;color:var(--text-muted);">Visa, Mastercard, RuPay</div></div></div>
+      </div>
+    </div>
+    <div style="background:var(--surface2);border-radius:10px;padding:12px;text-align:center;margin-bottom:14px;">
+      <div style="font-size:10px;color:var(--text-muted);margin-bottom:3px;">UPI ID</div>
+      <div style="font-family:'DM Mono',monospace;font-size:14px;color:var(--text);font-weight:500;">arjunmehta@upi</div>
+      <div class="btn btn-outline btn-sm" style="margin-top:8px;display:inline-flex;" onclick="showToast('📋 UPI ID copied!')">Copy UPI ID</div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+function goPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  const p=document.getElementById('page-'+name);
+  if(p){p.classList.add('active');p.scrollTop=0;}
+  const n=document.getElementById('nav-'+name);
+  if(n)n.classList.add('active');
+}
+function openSubpage(id){document.getElementById(id).classList.add('open');}
+function closeSubpage(id){document.getElementById(id).classList.remove('open');}
+function openModal(id){document.getElementById(id).classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+function closeModalOnOverlay(e,id){if(e.target===document.getElementById(id))closeModal(id);}
+let tTimer;
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  clearTimeout(tTimer);tTimer=setTimeout(()=>t.classList.remove('show'),2800);
+}
+function switchTab(el){
+  el.parentElement.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+}
+function togglePhotoSelect(el){
+  el.classList.toggle('selected');
+  showToast(el.classList.contains('selected')?'📸 Photo added to selection':'📸 Photo removed from selection');
+}
+function toggleChip(el){el.classList.toggle('selected');}
+function setRating(n){
+  document.querySelectorAll('#star-rating .star').forEach((s,i)=>{
+    s.classList.toggle('lit',i<n);
+    s.classList.toggle('dim',i>=n);
+  });
+}
+let touchStartX=0;
+document.addEventListener('touchstart',e=>{touchStartX=e.touches[0].clientX;},{passive:true});
+document.addEventListener('touchend',e=>{
+  if(e.changedTouches[0].clientX-touchStartX>80&&touchStartX<40)
+    document.querySelectorAll('.subpage.open').forEach(s=>s.classList.remove('open'));
+},{passive:true});
+</script>
+<script src="assets/app.js"></script>
+</body>
+</html>
