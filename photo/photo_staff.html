@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>FrameFlow — Staff</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#080c10;
+  --surface:#0f1318;
+  --surface2:#161c22;
+  --surface3:#1e262f;
+  --border:rgba(100,160,220,0.1);
+  --border-strong:rgba(100,160,220,0.22);
+  --blue:#4a9eff;
+  --blue-dim:rgba(74,158,255,0.15);
+  --blue-glow:rgba(74,158,255,0.08);
+  --cyan:#007660;
+  --cyan-dim:rgba(0,118,96,0.12);
+  --gold:#e8b84b;
+  --gold-dim:rgba(232,184,75,0.15);
+  --red:#ff5252;
+  --red-dim:rgba(255,82,82,0.12);
+  --amber:#ffb347;
+  --amber-dim:rgba(255,179,71,0.12);
+  --purple:#b17aff;
+  --purple-dim:rgba(177,122,255,0.12);
+  --text:#e8f0f8;
+  --text-muted:rgba(20,30,48,0.5);
+  --text-faint:rgba(20,30,48,0.22);
+  --nav-h:72px;
+  --header-h:62px;
+  --radius:16px;
+  --radius-sm:11px;
+  --shadow:0 4px 24px rgba(0,0,0,0.5);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:'Space Grotesk',sans-serif;}
+#app{display:flex;flex-direction:column;height:100dvh;max-width:430px;margin:0 auto;position:relative;overflow:hidden;background:var(--bg);}
+
+/* TOP BAR */
+.top-bar{height:var(--header-h);min-height:var(--header-h);display:flex;align-items:center;justify-content:space-between;padding:0 18px;border-bottom:1px solid var(--border);background:rgba(255,255,255,0.95);backdrop-filter:blur(20px);position:sticky;top:0;z-index:100;}
+.logo{font-family:'Syne',sans-serif;font-size:19px;font-weight:700;letter-spacing:.5px;color:var(--text);}
+.logo span{color:var(--blue);}
+.status-live{display:flex;align-items:center;gap:6px;background:rgba(0,118,96,0.1);border:1px solid rgba(0,118,96,0.2);border-radius:20px;padding:5px 11px;}
+.live-dot{width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 6px var(--cyan);animation:livepulse 1.5s infinite;}
+@keyframes livepulse{0%,100%{opacity:1;}50%{opacity:.4;}}
+.live-label{font-size:10px;font-weight:700;letter-spacing:.6px;color:var(--cyan);}
+.icon-btn{width:36px;height:36px;border-radius:50%;border:1px solid var(--border);background:var(--surface);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;}
+.icon-btn:active{transform:scale(.9);}
+.icon-btn svg{width:16px;height:16px;stroke:var(--text-muted);fill:none;}
+.notif-dot{position:absolute;top:7px;right:7px;width:6px;height:6px;border-radius:50%;background:var(--red);}
+
+/* PAGES */
+.pages{flex:1;overflow:hidden;position:relative;}
+.page{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding-bottom:calc(var(--nav-h)+16px);display:none;}
+.page.active{display:block;}
+.page::-webkit-scrollbar{width:2px;}
+.page::-webkit-scrollbar-thumb{background:var(--blue-dim);border-radius:4px;}
+
+/* BOTTOM NAV */
+.bottom-nav{height:var(--nav-h);min-height:var(--nav-h);display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--border);background:rgba(255,255,255,0.98);backdrop-filter:blur(30px);position:sticky;bottom:0;z-index:100;padding-bottom:env(safe-area-inset-bottom,0);}
+.nav-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;transition:all .2s;position:relative;}
+.nav-item:active{transform:scale(.9);}
+.nav-item svg{width:22px;height:22px;stroke:var(--text-faint);fill:none;stroke-width:1.5;transition:all .2s;}
+.nav-item .nl{font-size:9px;font-weight:700;letter-spacing:.6px;color:var(--text-faint);text-transform:uppercase;transition:all .2s;}
+.nav-item.active svg{stroke:var(--blue);}
+.nav-item.active .nl{color:var(--blue);}
+.nav-item.active::after{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:28px;height:2px;background:var(--blue);border-radius:0 0 3px 3px;box-shadow:0 0 10px var(--blue);}
+
+/* SHARED */
+.pad{padding:18px;}
+.sh{font-family:'Syne',sans-serif;}
+
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:12px;position:relative;overflow:hidden;}
+.card-inset{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:13px;margin-bottom:9px;}
+.card-glow{position:absolute;top:0;right:0;width:100px;height:100px;border-radius:50%;pointer-events:none;}
+
+.badge{display:inline-flex;align-items:center;gap:3px;padding:2px 9px;border-radius:20px;font-size:9px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;}
+.badge-blue{background:var(--blue-dim);color:var(--blue);border:1px solid rgba(74,158,255,.25);}
+.badge-cyan{background:var(--cyan-dim);color:var(--cyan);border:1px solid rgba(0,118,96,.2);}
+.badge-gold{background:var(--gold-dim);color:var(--gold);border:1px solid rgba(232,184,75,.25);}
+.badge-red{background:var(--red-dim);color:var(--red);border:1px solid rgba(255,82,82,.25);}
+.badge-amber{background:var(--amber-dim);color:var(--amber);border:1px solid rgba(255,179,71,.25);}
+.badge-purple{background:var(--purple-dim);color:var(--purple);border:1px solid rgba(177,122,255,.25);}
+.badge-gray{background:var(--surface2);color:var(--text-muted);border:1px solid var(--border);}
+
+.btn{display:flex;align-items:center;justify-content:center;gap:7px;padding:13px 18px;border-radius:var(--radius-sm);font-size:12px;font-weight:700;cursor:pointer;border:none;transition:all .2s;font-family:'Space Grotesk',sans-serif;letter-spacing:.3px;}
+.btn:active{transform:scale(.96);}
+.btn-blue{background:var(--blue);color:#fff;box-shadow:0 4px 20px rgba(74,158,255,.35);}
+.btn-cyan{background:var(--cyan);color:#fff;box-shadow:0 4px 20px rgba(0,118,96,.3);}
+.btn-red{background:var(--red-dim);color:var(--red);border:1px solid var(--red-dim);}
+.btn-outline{background:transparent;border:1px solid var(--border-strong);color:var(--text-muted);}
+.btn-full{width:100%;}
+.btn-sm{padding:8px 13px;font-size:11px;border-radius:9px;}
+
+.progress-track{height:4px;background:var(--surface3);border-radius:4px;overflow:hidden;margin:6px 0;}
+.progress-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--blue),var(--cyan));transition:width .5s ease;}
+.progress-fill-gold{background:linear-gradient(90deg,var(--gold),#ffd96e);}
+.progress-fill-purple{background:linear-gradient(90deg,var(--purple),#d4a8ff);}
+
+.tab-row{display:flex;gap:3px;background:var(--surface2);border-radius:12px;padding:3px;margin-bottom:16px;border:1px solid var(--border);}
+.tab{flex:1;text-align:center;padding:8px 4px;border-radius:9px;font-size:10px;font-weight:700;color:var(--text-faint);cursor:pointer;transition:all .2s;letter-spacing:.3px;text-transform:uppercase;}
+.tab.active{background:var(--blue);color:#fff;box-shadow:0 2px 12px rgba(74,158,255,.3);}
+
+.list-row{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--border);}
+.list-row:last-child{border-bottom:none;}
+.list-row:active{opacity:.7;}
+.lri{flex:1;min-width:0;}
+.lri .n{font-size:14px;font-weight:600;color:var(--text);margin-bottom:2px;}
+.lri .s{font-size:11px;color:var(--text-muted);}
+
+.check-box{width:22px;height:22px;border-radius:6px;border:1.5px solid var(--border-strong);background:var(--surface2);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;flex-shrink:0;}
+.check-box.done{background:var(--cyan);border-color:var(--cyan);}
+.check-box.done::after{content:'✓';color:#fff;font-size:12px;font-weight:800;}
+
+/* SUBPAGE */
+.subpage{position:fixed;inset:0;background:var(--bg);z-index:200;transform:translateX(100%);transition:transform .32s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;max-width:430px;left:50%;margin-left:-215px;}
+@media(max-width:430px){.subpage{left:0;margin-left:0;}}
+.subpage.open{transform:translateX(0);}
+.sp-header{height:var(--header-h);display:flex;align-items:center;padding:0 16px;gap:12px;border-bottom:1px solid var(--border);background:var(--bg);flex-shrink:0;}
+.sp-back{width:34px;height:34px;border-radius:50%;border:1px solid var(--border);background:var(--surface);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;}
+.sp-back:active{transform:scale(.9);}
+.sp-title{flex:1;font-size:15px;font-weight:700;color:var(--text);}
+.sp-content{flex:1;overflow-y:auto;padding:18px;padding-bottom:30px;}
+.sp-content::-webkit-scrollbar{width:2px;}
+.sp-content::-webkit-scrollbar-thumb{background:var(--blue-dim);}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:300;opacity:0;pointer-events:none;transition:opacity .25s;display:flex;align-items:flex-end;justify-content:center;}
+.modal-overlay.open{opacity:1;pointer-events:all;}
+.modal{background:var(--surface);border-radius:22px 22px 0 0;width:100%;max-width:430px;padding:22px;border-top:1px solid var(--border);transform:translateY(100%);transition:transform .3s cubic-bezier(.4,0,.2,1);max-height:88vh;overflow-y:auto;box-shadow:0 -8px 50px rgba(0,0,0,.6);}
+.modal-overlay.open .modal{transform:translateY(0);}
+.modal-handle{width:36px;height:4px;border-radius:4px;background:var(--surface3);margin:0 auto 18px;}
+.modal-title{font-family:'Syne',sans-serif;font-size:22px;font-weight:700;color:var(--text);margin-bottom:4px;}
+.modal-sub{font-size:12px;color:var(--text-muted);margin-bottom:18px;}
+
+.input-group{margin-bottom:14px;}
+.input-group label{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.9px;color:var(--text-muted);margin-bottom:7px;font-weight:700;}
+.input-field{width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 13px;font-size:13px;font-family:'Space Grotesk',sans-serif;color:var(--text);outline:none;transition:all .2s;}
+.input-field:focus{border-color:rgba(74,158,255,.4);box-shadow:0 0 0 3px rgba(74,158,255,.08);}
+select.input-field option{background:var(--surface2);}
+
+.toast{position:fixed;top:70px;left:50%;transform:translateX(-50%) translateY(-14px);background:var(--surface2);border:1px solid var(--border-strong);border-radius:12px;padding:11px 18px;font-size:12px;font-weight:600;color:var(--text);opacity:0;transition:all .3s;z-index:500;white-space:nowrap;pointer-events:none;box-shadow:var(--shadow);}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+.fade-up{animation:fadeUp .3s ease both;}
+
+/* GPS CARD */
+.gps-card{background:linear-gradient(135deg,#f2f8f6,#f2f8fe);border:1px solid rgba(0,118,96,.2);border-radius:var(--radius);padding:18px;margin-bottom:12px;}
+.gps-pulse{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan);animation:livepulse 1.5s infinite;margin-right:6px;}
+
+/* TASK CARD */
+.task-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:15px;margin-bottom:10px;cursor:pointer;transition:all .2s;border-left:3px solid transparent;}
+.task-card:active{transform:scale(.98);}
+.task-card.priority-high{border-left-color:var(--red);}
+.task-card.priority-mid{border-left-color:var(--amber);}
+.task-card.priority-low{border-left-color:var(--blue);}
+.task-card.done-card{opacity:.5;border-left-color:var(--cyan);}
+
+/* WORKFLOW STEP */
+.wf-row{display:flex;align-items:center;gap:0;margin:12px 0;overflow-x:auto;padding-bottom:4px;}
+.wf-row::-webkit-scrollbar{height:0;}
+.wf-step{display:flex;flex-direction:column;align-items:center;flex-shrink:0;}
+.wf-circle{width:30px;height:30px;border-radius:50%;border:2px solid var(--border-strong);background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;color:var(--text-faint);}
+.wf-circle.done{background:var(--cyan);border-color:var(--cyan);color:#fff;}
+.wf-circle.active{border-color:var(--blue);color:var(--blue);box-shadow:0 0 10px var(--blue-dim);}
+.wf-label{font-size:8px;color:var(--text-faint);margin-top:4px;text-align:center;max-width:44px;line-height:1.3;}
+.wf-label.done{color:var(--cyan);}
+.wf-line{flex:1;height:2px;background:var(--border);min-width:16px;margin-bottom:16px;}
+.wf-line.done{background:rgba(0,118,96,.3);}
+
+/* SCROLL ROW */
+.scroll-row{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;margin-bottom:14px;}
+.scroll-row::-webkit-scrollbar{height:0;}
+
+/* MINI STAT */
+.mini-stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;}
+.mini-stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px 13px;position:relative;overflow:hidden;}
+.ms-val{font-family:'Syne',sans-serif;font-size:26px;font-weight:700;color:var(--text);line-height:1;margin-bottom:4px;}
+.ms-label{font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.6px;}
+.ms-glow{position:absolute;top:-15px;right:-15px;width:60px;height:60px;border-radius:50%;opacity:.08;}
+
+/* AVATAR */
+.av{width:38px;height:38px;border-radius:50%;background:var(--surface3);border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--blue);flex-shrink:0;}
+.av-sm{width:28px;height:28px;font-size:10px;}
+.av-lg{width:52px;height:52px;font-size:18px;}
+
+/* UPLOAD ZONE */
+.upload-zone{border:2px dashed var(--border-strong);border-radius:var(--radius);padding:24px;text-align:center;cursor:pointer;transition:all .2s;margin-bottom:14px;}
+.upload-zone:active{background:var(--blue-glow);border-color:var(--blue);}
+.upload-zone svg{width:32px;height:32px;stroke:var(--text-faint);fill:none;margin-bottom:8px;}
+
+/* TIMELINE */
+.tl{position:relative;padding-left:20px;}
+.tl::before{content:'';position:absolute;left:6px;top:0;bottom:0;width:1px;background:var(--border);}
+.tl-item{position:relative;margin-bottom:16px;}
+.tl-item::before{content:'';position:absolute;left:-17px;top:5px;width:8px;height:8px;border-radius:50%;background:var(--surface3);border:2px solid var(--border-strong);}
+.tl-item.done::before{background:var(--cyan);border-color:var(--cyan);}
+.tl-item.active::before{background:var(--surface);border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-dim);}
+.tl-time{font-size:10px;color:var(--blue);font-family:'DM Mono',monospace;font-weight:500;margin-bottom:2px;}
+.tl-title{font-size:13px;font-weight:600;color:var(--text);margin-bottom:2px;}
+.tl-sub{font-size:11px;color:var(--text-muted);}
+</style>
+<link rel="icon" href="assets/logo.svg">
+<link rel="stylesheet" href="assets/responsive.css">
+<link rel="stylesheet" href="assets/theme.css">
+</head>
+<body class="ff ff-staff" data-role="staff">
+<div id="app">
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <div class="logo">Frame<span>Flow</span> <span style="font-size:12px;font-weight:400;color:var(--text-muted);font-family:'Space Grotesk'">Staff</span></div>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <div class="status-live"><div class="live-dot"></div><div class="live-label">On Duty</div></div>
+      <div class="icon-btn" style="position:relative;" onclick="showToast('🔔 3 new task assignments')">
+        <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <div class="notif-dot"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pages">
+
+    <!-- ========= DASHBOARD ========= -->
+    <div class="page active" id="page-dash">
+      <div class="pad">
+
+        <!-- Greeting -->
+        <div class="card fade-up" style="background:linear-gradient(135deg,#f3f8fe,#f2f5fa);border-color:rgba(74,158,255,.15);">
+          <div class="card-glow" style="background:radial-gradient(circle,var(--blue),transparent);"></div>
+          <div style="font-size:11px;color:var(--text-muted);margin-bottom:4px;">Good Morning,</div>
+          <div style="font-family:'Syne',sans-serif;font-size:24px;font-weight:700;color:var(--text);margin-bottom:6px;">Ravi Kumar 📷</div>
+          <div style="font-size:11px;color:var(--blue);font-family:'DM Mono',monospace;margin-bottom:14px;">LEAD PHOTOGRAPHER · JUNE 1, 2025</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+            <div style="background:rgba(74,158,255,.08);border:1px solid rgba(74,158,255,.15);border-radius:10px;padding:10px;text-align:center;">
+              <div style="font-family:'Syne',sans-serif;font-size:20px;font-weight:700;color:var(--blue);">2</div>
+              <div style="font-size:9px;color:var(--text-muted);margin-top:2px;">Today's Events</div>
+            </div>
+            <div style="background:rgba(0,118,96,.08);border:1px solid rgba(0,118,96,.15);border-radius:10px;padding:10px;text-align:center;">
+              <div style="font-family:'Syne',sans-serif;font-size:20px;font-weight:700;color:var(--cyan);">7/12</div>
+              <div style="font-size:9px;color:var(--text-muted);margin-top:2px;">Shots Done</div>
+            </div>
+            <div style="background:rgba(232,184,75,.08);border:1px solid rgba(232,184,75,.15);border-radius:10px;padding:10px;text-align:center;">
+              <div style="font-family:'Syne',sans-serif;font-size:20px;font-weight:700;color:var(--gold);">₹15k</div>
+              <div style="font-size:9px;color:var(--text-muted);margin-top:2px;">This Event</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Active Event -->
+        <div style="font-size:10px;text-transform:uppercase;letter-spacing:.9px;color:var(--text-muted);font-weight:700;margin-bottom:10px;">Active Event</div>
+        <div class="gps-card fade-up" onclick="openSubpage('event-ops-sp')">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;">
+            <div>
+              <span class="gps-pulse"></span><span style="font-size:10px;font-weight:700;color:var(--cyan);">LIVE · CHECK-IN REQUIRED</span>
+              <div style="font-family:'Syne',sans-serif;font-size:20px;font-weight:700;color:var(--text);margin-top:5px;">Priya & Karthik</div>
+              <div style="font-size:11px;color:var(--text-muted);">Wedding · Jun 1 · Taj Coromandel</div>
+            </div>
+            <div class="badge badge-cyan">Open</div>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <div class="btn btn-cyan btn-sm" style="flex:1;" onclick="event.stopPropagation();showToast('📍 GPS Check-in confirmed — 09:42 AM, Taj Coromandel')">GPS Check-in</div>
+            <div class="btn btn-outline btn-sm" style="flex:1;" onclick="event.stopPropagation();openSubpage('event-ops-sp')">View Details</div>
+          </div>
+        </div>
+
+        <!-- Today's Schedule -->
+        <div style="font-size:10px;text-transform:uppercase;letter-spacing:.9px;color:var(--text-muted);font-weight:700;margin-bottom:10px;">Today's Schedule</div>
+        <div class="card fade-up">
+          <div class="tl">
+            <div class="tl-item done">
+              <div class="tl-time">06:00 AM</div>
+              <div class="tl-title">Equipment Check ✓</div>
+              <div class="tl-sub">All cameras, lenses, batteries confirmed</div>
+            </div>
+            <div class="tl-item done">
+              <div class="tl-time">08:30 AM</div>
+              <div class="tl-title">Travel to Venue ✓</div>
+              <div class="tl-sub">Arrived Taj Coromandel · Check-in done</div>
+            </div>
+            <div class="tl-item active">
+              <div class="tl-time">09:00 AM</div>
+              <div class="tl-title">Muhurtham Coverage → Active</div>
+              <div class="tl-sub">Main hall · 4 cameras · Drone active</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-time">01:00 PM</div>
+              <div class="tl-title">Lunch Break</div>
+              <div class="tl-sub">45 min break · Resume 1:45 PM</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-time">07:00 PM</div>
+              <div class="tl-title">Reception</div>
+              <div class="tl-sub">Grand Ballroom · LED setup · Full team</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pending Tasks -->
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <div style="font-size:10px;text-transform:uppercase;letter-spacing:.9px;color:var(--text-muted);font-weight:700;">Pending Tasks</div>
+          <div class="badge badge-red">3 urgent</div>
+        </div>
+        <div class="task-card priority-high fade-up" onclick="openSubpage('tasks-sp')">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+            <div style="font-size:13px;font-weight:700;color:var(--text);">Upload Mehendi RAW Files</div>
+            <div class="badge badge-red">Urgent</div>
+          </div>
+          <div style="font-size:11px;color:var(--text-muted);margin-top:4px;">780 GB · Memory cards 2 & 3 · Deadline: Today EOD</div>
+        </div>
+        <div class="task-card priority-mid fade-up" onclick="openSubpage('tasks-sp')">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+            <div style="font-size:13px;font-weight:700;color:var(--text);">Submit shot checklist</div>
+            <div class="badge badge-amber">Today</div>
+          </div>
+          <div style="font-size:11px;color:var(--text-muted);margin-top:4px;">7 of 12 shots confirmed · 5 pending</div>
+        </div>
+        <div class="task-card priority-low fade-up" onclick="goPage('uploads')">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+            <div style="font-size:13px;font-weight:700;color:var(--text);">Preview upload for client approval</div>
+            <div class="badge badge-blue">Jun 3</div>
+          </div>
+          <div style="font-size:11px;color:var(--text-muted);margin-top:4px;">20 best shots · After full event</div>
+        </div>
+
+      </div>
+    </div><!-- /dash -->
+
+    <!-- ========= MY EVENTS PAGE ========= -->
+    <div class="page" id="page-events">
+      <div class="pad">
+        <div style="font-family:'Syne',sans-serif;font-size:24px;font-weight:700;color:var(--text);margin-bottom:4px;">My Events</div>
+        <div style="font-size:12px;color:var(--text-muted);margin-bottom:16px;">Upcoming assignments & history</div>
+
+        <div class="tab-row">
+          <div class="tab active" onclick="switchTab(this)">Upcoming</div>
+          <div class="tab" onclick="switchTab(this)">This Month</div>
+          <div class="tab" onclick="switchTab(this)">History</div>
+        </div>
+
+        <!-- Event Cards -->
+        <div class="card fade-up" style="border-left:3px solid var(--cyan);" onclick="openSubpage('event-ops-sp')">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;">
+            <div>
+              <div style="font-family:'Syne',sans-serif;font-size:17px;font-weight:700;color:var(--text);">Priya & Karthik</div>
+              <div style="font-size:11px;color:var(--cyan);font-family:'DM Mono',monospace;margin-top:2px;">JUN 01–03 · TAJ COROMANDEL</div>
+            </div>
+            <div class="badge badge-cyan">Active</div>
+          </div>
+          <div style="display:flex;gap:12px;margin-bottom:10px;">
+            <div style="font-size:11px;color:var(--text-muted);">💍 Wedding</div>
+            <div style="font-size:11px;color:var(--text-muted);">👤 Lead Photo</div>
+            <div style="font-size:11px;color:var(--text-muted);">3 days</div>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-muted);margin-bottom:6px;"><span>Shot progress</span><span style="color:var(--cyan)">7/12</span></div>
+          <div class="progress-track"><div class="progress-fill" style="width:58%;"></div></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;">
+            <div style="background:var(--surface2);border-radius:9px;padding:10px;text-align:center;"><div style="font-size:10px;color:var(--text-muted);">My Payment</div><div style="font-family:'DM Mono',monospace;font-size:14px;color:var(--gold);font-weight:500;margin-top:3px;">₹15,000</div></div>
+            <div style="background:var(--surface2);border-radius:9px;padding:10px;text-align:center;"><div style="font-size:10px;color:var(--text-muted);">Status</div><div style="font-size:12px;color:var(--amber);font-weight:600;margin-top:3px;">Pending</div></div>
+          </div>
+        </div>
+
+        <div class="card fade-up" style="border-left:3px solid var(--blue);">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;">
+            <div>
+              <div style="font-family:'Syne',sans-serif;font-size:17px;font-weight:700;color:var(--text);">ITC Grand Chola</div>
+              <div style="font-size:11px;color:var(--blue);font-family:'DM Mono',monospace;margin-top:2px;">JUN 22 · ITC GRAND CHOLA</div>
+            </div>
+            <div class="badge badge-blue">Upcoming</div>
+          </div>
+          <div style="display:flex;gap:12px;margin-bottom:10px;">
+            <div style="font-size:11px;color:var(--text-muted);">🏢 Corporate</div>
+            <div style="font-size:11px;color:var(--text-muted);">👤 Photographer</div>
+            <div style="font-size:11px;color:var(--text-muted);">1 day</div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <div style="background:var(--surface2);border-radius:9px;padding:10px;text-align:center;"><div style="font-size:10px;color:var(--text-muted);">My Payment</div><div style="font-family:'DM Mono',monospace;font-size:14px;color:var(--gold);font-weight:500;margin-top:3px;">₹8,000</div></div>
+            <div style="background:var(--surface2);border-radius:9px;padding:10px;text-align:center;"><div style="font-size:10px;color:var(--text-muted);">Status</div><div style="font-size:12px;color:var(--cyan);font-weight:600;margin-top:3px;">Confirmed</div></div>
+          </div>
+        </div>
+
+        <!-- Monthly Earnings -->
+        <div style="font-size:10px;text-transform:uppercase;letter-spacing:.9px;color:var(--text-muted);font-weight:700;margin:4px 0 10px;">May 2025 Earnings</div>
+        <div class="card fade-up" style="background:linear-gradient(135deg,#f4fbf2,#f2f6f4);">
+          <div style="font-family:'Syne',sans-serif;font-size:32px;font-weight:700;color:var(--cyan);margin-bottom:4px;">₹35,000</div>
+          <div style="font-size:11px;color:var(--text-muted);margin-bottom:14px;">3 events · Paid ✓</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+            <div style="text-align:center;"><div style="font-size:13px;font-weight:700;color:var(--text);">3</div><div style="font-size:9px;color:var(--text-muted);">Events</div></div>
+            <div style="text-align:center;"><div style="font-size:13px;font-weight:700;color:var(--cyan);">Paid</div><div style="font-size:9px;color:var(--text-muted);">Status</div></div>
+            <div style="text-align:center;"><div style="font-size:13px;font-weight:700;color:var(--gold);">₹35k</div><div style="font-size:9px;color:var(--text-muted);">Amount</div></div>
+          </div>
+        </div>
+      </div>
+    </div><!-- /events -->
+
+    <!-- ========= TASKS PAGE ========= -->
+    <div class="page" id="page-tasks">
+      <div class="pad">
+        <div style="font-family:'Syne',sans-serif;font-size:24px;font-weight:700;color:var(--text);margin-bottom:4px;">My Tasks</div>
+        <div style="font-size:12px;color:var(--text-muted);margin-bottom:16px;">Active assignments across all events</div>
+
+        <div class="tab-row">
+          <div class="tab active" onclick="switchTab(this)">Active (5)</div>
+          <div class="tab" onclick="switchTab(this)">Done (8)</div>
+          <div class="tab" onclick="switchTab(this)">All</div>
+        </div>
+
+        <!-- Tasks List -->
+        <div class="task-card priority-high fade-up" onclick="openSubpage('task-detail-sp')">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;">
+            <div style="font-size:13px;font-weight:700;color:var(--text);">Upload Mehendi RAW Files</div>
+            <div class="badge badge-red">🔥 Urgent</div>
+          </div>
+          <div style="font-size:11px;color:var(--text-muted);margin-bottom:8px;">Priya & Karthik · 780 GB · Cards 2 & 3</div>
+          <div style="font-size:11px;color:var(--text-muted);display:flex;align-items:center;gap:6px;"><span style="color:var(--red);">⏰ Due: Today EOD</span></div>
+        </div>
+
+        <div class="task-card priority-mid fade-up" onclick="openSubpage('task-detail-sp')">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;">
+            <div style="font-size:13px;font-weight:700;color:var(--text);">Complete Shot Checklist</div>
+            <div class="badge badge-amber">Today</div>
+          </div>
+          <div style="font-size:11px;color:var(--text-muted);margin-bottom:8px;">Priya & Karthik · 7 of 12 shots done</div>
+          <div class="progress-track"><div class="progress-fill" style="width:58%;"></div></div>
+          <div style="font-size:10px;color:var(--text-muted);margin-top:4px;">5 shots remaining — Reception shots pending</div>
+        </div>
+
+        <div class="task-card priority-low fade-up" onclick="openSubpage('task-detail-sp')">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;">
+            <div style="font-size:13px;font-weight:700;color:var(--text);">Upload Preview Selects (20 photos)</div>
+            <div class="badge badge-blue">Jun 3</div>
+          </div>
+          <div style="font-size:11px;color:var(--text-muted);">Priya & Karthik · Best 20 for client preview</div>
+        </div>
+
+        <!-- Editor Tasks (if role is editor) -->
+        <div style="font-size:10px;text-transform:uppercase;letter-spacing:.9px;color:var(--text-muted);font-weight:700;margin:12px 0 10px;">Editing Queue</div>
+
+        <div class="card fade-up">
+          <div class="list-row" onclick="openSubpage('editing-task-sp')">
+            <div style="width:36px;height:36px;border-radius:9px;background:var(--purple-dim);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;">🎬</div>
+            <div class="lri"><div class="n">Highlight Reel — Priya & Karthik</div><div class="s">Edit · Color grade · 5 min film</div></div>
+            <div class="badge badge-purple">Active</div>
+          </div>
+          <div class="list-row">
+            <div style="width:36px;height:36px;border-radius:9px;background:var(--blue-dim);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;">📸</div>
+            <div class="lri"><div class="n">Mehendi Gallery — Color Grade</div><div class="s">320 photos · Warm preset selected</div></div>
+            <div class="badge badge-amber">Queued</div>
+          </div>
+          <div class="list-row">
+            <div style="width:36px;height:36px;border-radius:9px;background:var(--cyan-dim);display:flex;align-items:center;justify-content:justify;font-size:16px;flex-shrink:0;">🎞</div>
+            <div class="lri"><div class="n">Couple Portraits — Culling</div><div class="s">450 RAW → select best 80</div></div>
+            <div class="badge badge-gray">Pending</div>
+          </div>
+        </div>
+      </div>
+    </div><!-- /tasks -->
+
+    <!-- ========= UPLOADS PAGE ========= -->
+    <div class="page" id="page-uploads">
+      <div class="pad">
+        <div style="font-family:'Syne',sans-serif;font-size:24px;font-weight:700;color:var(--text);margin-bottom:4px;">File Uploads</div>
+        <div style="font-size:12px;color:var(--text-muted);margin-bottom:16px;">Upload RAW files & track memory cards</div>
+
+        <!-- Active Upload -->
+        <div class="card fade-up" style="background:linear-gradient(135deg,#f3f4fa,#f2f5f6);border-color:rgba(74,158,255,.2);">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <div style="font-size:13px;font-weight:700;color:var(--text);">Mehendi RAW Upload</div>
+            <div class="badge badge-amber">In Progress</div>
+          </div>
+          <div style="font-size:11px;color:var(--text-muted);margin-bottom:8px;">Memory Card #3 · 780 GB · 320 photos</div>
+          <div class="progress-track" style="height:6px;"><div class="progress-fill" style="width:45%;"></div></div>
+          <div style="display:flex;justify-content:space-between;margin-top:6px;">
+            <div style="font-size:11px;color:var(--text-muted);">351 GB / 780 GB</div>
+            <div style="font-size:11px;color:var(--blue);">ETA 23 min</div>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:12px;">
+            <div class="btn btn-outline btn-sm" onclick="showToast('⏸ Upload paused')">Pause</div>
+            <div class="btn btn-red btn-sm" onclick="showToast('❌ Upload cancelled')">Cancel</div>
+          </div>
+        </div>
+
+        <!-- Memory Card Tracker -->
+        <div style="font-size:10px;text-transform:uppercase;letter-spacing:.9px;color:var(--text-muted);font-weight:700;margin-bottom:10px;">Memory Card Tracker</div>
+        <div class="card fade-up">
+          <div class="list-row">
+            <div style="width:36px;height:36px;border-radius:8px;background:var(--cyan-dim);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:var(--cyan);flex-shrink:0;">1</div>
+            <div class="lri"><div class="n">Card #1 · 256 GB Sony</div><div class="s">Haldi Ceremony · 180 photos · 1.2 GB</div></div>
+            <div class="badge badge-cyan">Uploaded ✓</div>
+          </div>
+          <div class="list-row">
+            <div style="width:36px;height:36px;border-radius:8px;background:var(--cyan-dim);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:var(--cyan);flex-shrink:0;">2</div>
+            <div class="lri"><div class="n">Card #2 · 512 GB Sony</div><div class="s">Mehendi Pt 1 · 180 photos · 380 GB</div></div>
+            <div class="badge badge-cyan">Uploaded ✓</div>
+          </div>
+          <div class="list-row">
+            <div style="width:36px;height:36px;border-radius:8px;background:var(--amber-dim);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:var(--amber);flex-shrink:0;">3</div>
+            <div class="lri"><div class="n">Card #3 · 512 GB Sony</div><div class="s">Mehendi Pt 2 · 140 photos · 780 GB</div></div>
+            <div class="badge badge-amber">Uploading...</div>
+          </div>
+          <div class="list-row">
+            <div style="width:36px;height:36px;border-radius:8px;background:var(--surface3);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:var(--text-faint);flex-shrink:0;">4</div>
+            <div class="lri"><div class="n">Card #4 · 512 GB Sony</div><div class="s">Wedding day — not started yet</div></div>
+            <div class="badge badge-gray">Pending</div>
+          </div>
+        </div>
+
+        <!-- Upload New -->
+        <div class="upload-zone fade-up" onclick="showToast('📁 File picker opened...')">
+          <svg viewBox="0 0 24 24" style="margin:0 auto;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <div style="font-size:13px;font-weight:700;color:var(--text-muted);margin-bottom:4px;">Upload RAW Files</div>
+          <div style="font-size:11px;color:var(--text-faint);">Tap to select files or folder</div>
+        </div>
+
+        <!-- Backup Status -->
+        <div style="font-size:10px;text-transform:uppercase;letter-spacing:.9px;color:var(--text-muted);font-weight:700;margin-bottom:10px;">Backup Status</div>
+        <div class="card fade-up">
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div style="font-size:13px;color:var(--text);">Primary NAS (Studio)</div>
+              <div class="badge badge-cyan">✓ Synced</div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div style="font-size:13px;color:var(--text);">Cloud Backup (Google Drive)</div>
+              <div class="badge badge-amber">Uploading 45%</div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div style="font-size:13px;color:var(--text);">External HDD (Local)</div>
+              <div class="badge badge-gray">Not connected</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div><!-- /uploads -->
+
+    <!-- ========= EARNINGS PAGE ========= -->
+    <div class="page" id="page-earnings">
+      <div class="pad">
+        <div style="font-family:'Syne',sans-serif;font-size:24px;font-weight:700;color:var(--text);margin-bottom:4px;">My Earnings</div>
+        <div style="font-size:12px;color:var(--text-muted);margin-bottom:16px;">Payroll, event fees & payment history</div>
+
+        <!-- Main Earnings Card -->
+        <div class="card fade-up" style="background:linear-gradient(135deg,#f2f7f3,#f2f4f8);border-color:rgba(0,118,96,.15);">
+          <div style="font-size:10px;text-transform:uppercase;letter-spacing:.9px;color:rgba(0,118,96,.6);font-weight:700;margin-bottom:4px;">May 2025 · Earnings</div>
+          <div style="font-family:'Syne',sans-serif;font-size:40px;font-weight:800;color:var(--cyan);line-height:1;margin-bottom:14px;">₹35,000</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
+            <div style="background:rgba(255,255,255,.04);border-radius:9px;padding:10px;"><div style="font-size:9px;color:rgba(20,30,48,.4);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;">Total Events</div><div style="font-family:'DM Mono',monospace;font-size:16px;color:var(--text);font-weight:500;">3</div></div>
+            <div style="background:rgba(255,255,255,.04);border-radius:9px;padding:10px;"><div style="font-size:9px;color:rgba(20,30,48,.4);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;">Payment</div><div style="font-size:14px;color:var(--cyan);font-weight:700;">Credited ✓</div></div>
+          </div>
+          <div class="progress-track"><div class="progress-fill" style="width:100%;"></div></div>
+          <div style="font-size:10px;color:var(--text-faint);margin-top:5px;">Paid on May 31 via bank transfer</div>
+        </div>
+
+        <!-- Pending June -->
+        <div class="card fade-up" style="border-color:rgba(232,184,75,.2);">
+          <div style="font-size:10px;text-transform:uppercase;letter-spacing:.9px;color:var(--gold);font-weight:700;margin-bottom:10px;">June 2025 · Pending</div>
+          <div class="list-row">
+            <div style="width:36px;height:36px;border-radius:9px;background:var(--gold-dim);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;">💍</div>
+            <div class="lri"><div class="n">Priya & Karthik Wedding</div><div class="s">3 days · Lead Photographer · Jun 1–3</div></div>
+            <div style="text-align:right;flex-shrink:0;"><div style="font-family:'DM Mono',monospace;font-size:13px;color:var(--gold);font-weight:600;">₹15,000</div><div class="badge badge-amber" style="margin-top:3px;font-size:8px;">Due</div></div>
+          </div>
+          <div class="list-row">
+            <div style="width:36px;height:36px;border-radius:9px;background:var(--blue-dim);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;">🏢</div>
+            <div class="lri"><div class="n">ITC Grand Chola Corporate</div><div class="s">1 day · Photographer · Jun 22</div></div>
+            <div style="text-align:right;flex-shrink:0;"><div style="font-family:'DM Mono',monospace;font-size:13px;color:var(--gold);font-weight:600;">₹8,000</div><div class="badge badge-blue" style="margin-top:3px;font-size:8px;">Upcoming</div></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding-top:12px;border-top:1px solid var(--border);margin-top:4px;">
+            <div style="font-size:12px;font-weight:700;color:var(--text);">June Total</div>
+            <div style="font-family:'DM Mono',monospace;font-size:14px;font-weight:700;color:var(--gold);">₹23,000</div>
+          </div>
+        </div>
+
+        <!-- Attendance -->
+        <div style="font-size:10px;text-transform:uppercase;letter-spacing:.9px;color:var(--text-muted);font-weight:700;margin-bottom:10px;">Attendance · May 2025</div>
+        <div class="card fade-up">
+          <div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:12px;">
+            <!-- Week of events shown as colored chips -->
+            <div style="width:32px;height:32px;border-radius:8px;background:var(--cyan-dim);border:1px solid rgba(0,118,96,.2);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--cyan);">3</div>
+            <div style="width:32px;height:32px;border-radius:8px;background:var(--surface3);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--text-faint);">4</div>
+            <div style="width:32px;height:32px;border-radius:8px;background:var(--surface3);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--text-faint);">5</div>
+            <div style="width:32px;height:32px;border-radius:8px;background:var(--cyan-dim);border:1px solid rgba(0,118,96,.2);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--cyan);">10</div>
+            <div style="width:32px;height:32px;border-radius:8px;background:var(--surface3);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--text-faint);">11</div>
+            <div style="width:32px;height:32px;border-radius:8px;background:var(--cyan-dim);border:1px solid rgba(0,118,96,.2);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--cyan);">17</div>
+            <div style="width:32px;height:32px;border-radius:8px;background:var(--cyan-dim);border:1px solid rgba(0,118,96,.2);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--cyan);">18</div>
+            <div style="width:32px;height:32px;border-radius:8px;background:var(--cyan-dim);border:1px solid rgba(0,118,96,.2);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--cyan);">24</div>
+          </div>
+          <div style="display:flex;gap:12px;font-size:10px;">
+            <div style="display:flex;align-items:center;gap:5px;"><div style="width:10px;height:10px;border-radius:3px;background:var(--cyan-dim);border:1px solid rgba(0,118,96,.2);"></div><span style="color:var(--text-muted);">Present (5)</span></div>
+            <div style="display:flex;align-items:center;gap:5px;"><div style="width:10px;height:10px;border-radius:3px;background:var(--surface3);"></div><span style="color:var(--text-muted);">Off day</span></div>
+          </div>
+        </div>
+      </div>
+    </div><!-- /earnings -->
+
+  </div><!-- /pages -->
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav">
+    <div class="nav-item active" id="nav-dash" onclick="goPage('dash')">
+      <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <div class="nl">Home</div>
+    </div>
+    <div class="nav-item" id="nav-events" onclick="goPage('events')">
+      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <div class="nl">Events</div>
+    </div>
+    <div class="nav-item" id="nav-tasks" onclick="goPage('tasks')">
+      <svg viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <div class="nl">Tasks</div>
+    </div>
+    <div class="nav-item" id="nav-uploads" onclick="goPage('uploads')">
+      <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+      <div class="nl">Upload</div>
+    </div>
+    <div class="nav-item" id="nav-earnings" onclick="goPage('earnings')">
+      <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      <div class="nl">Earnings</div>
+    </div>
+  </nav>
+</div>
+
+<!-- ===== SUBPAGES ===== -->
+
+<!-- EVENT OPS SUBPAGE -->
+<div class="subpage" id="event-ops-sp">
+  <div class="sp-header">
+    <div class="sp-back" onclick="closeSubpage('event-ops-sp')"><svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:var(--text-muted);fill:none;"><polyline points="15 18 9 12 15 6"/></svg></div>
+    <div class="sp-title">Shoot Day Ops</div>
+    <div class="badge badge-cyan"><span class="gps-pulse" style="width:5px;height:5px;margin-right:3px;"></span>Live</div>
+  </div>
+  <div class="sp-content">
+    <div style="font-family:'Syne',sans-serif;font-size:22px;font-weight:700;color:var(--text);margin-bottom:4px;">Priya & Karthik Wedding</div>
+    <div style="font-size:11px;color:var(--blue);font-family:'DM Mono',monospace;margin-bottom:16px;">JUN 01 · MUHURTHAM · TAJ COROMANDEL</div>
+
+    <!-- GPS Check-in -->
+    <div class="gps-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <div><span class="gps-pulse"></span><span style="font-size:11px;font-weight:700;color:var(--cyan);">GPS CHECK-IN ACTIVE</span></div>
+        <div style="font-size:10px;color:var(--text-muted);font-family:'DM Mono',monospace;">09:42 AM</div>
+      </div>
+      <div style="font-size:12px;color:var(--text-muted);margin-bottom:12px;">📍 Verified: Taj Coromandel, Nungambakkam · 142m from venue</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <div class="btn btn-cyan" onclick="showToast('📍 Check-in refreshed: 09:58 AM · Ballroom')">Refresh Location</div>
+        <div class="btn btn-outline" onclick="showToast('⏱ Break started: 01:00 PM')">Start Break</div>
+      </div>
+    </div>
+
+    <!-- Shot Checklist -->
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><div style="font-size:10px;text-transform:uppercase;letter-spacing:.9px;color:var(--text-muted);font-weight:700;">Shot Checklist</div><div class="badge badge-blue">7/12 done</div></div>
+    <div class="card">
+      <div id="shot-list">
+        <div class="list-row"><div class="check-box done"></div><div class="lri"><div class="n" style="font-size:13px;">Bride entry procession</div><div class="s">09:05 AM · Main hall entrance</div></div></div>
+        <div class="list-row"><div class="check-box done"></div><div class="lri"><div class="n" style="font-size:13px;">Varmala ceremony</div><div class="s">09:20 AM · Stage · Multi-angle</div></div></div>
+        <div class="list-row"><div class="check-box done"></div><div class="lri"><div class="n" style="font-size:13px;">Ring exchange</div><div class="s">09:38 AM</div></div></div>
+        <div class="list-row"><div class="check-box done"></div><div class="lri"><div class="n" style="font-size:13px;">Couple close-ups during ceremony</div><div class="s">Ongoing</div></div></div>
+        <div class="list-row"><div class="check-box done"></div><div class="lri"><div class="n" style="font-size:13px;">Family blessing moments</div><div class="s">Multiple angles captured</div></div></div>
+        <div class="list-row"><div class="check-box done"></div><div class="lri"><div class="n" style="font-size:13px;">Priest & rituals</div><div class="s">Wide + close</div></div></div>
+        <div class="list-row"><div class="check-box done"></div><div class="lri"><div class="n" style="font-size:13px;">Thali tying moment</div><div class="s">KEY SHOT ⭐</div></div></div>
+        <div class="list-row"><div class="check-box" onclick="toggleCheck(this)"></div><div class="lri"><div class="n" style="font-size:13px;">Couple portrait — garden</div><div class="s">2:00 PM · Post-ceremony</div></div></div>
+        <div class="list-row"><div class="check-box" onclick="toggleCheck(this)"></div><div class="lri"><div class="n" style="font-size:13px;">Family group photo — Bride side</div><div class="s">3:00 PM</div></div></div>
+        <div class="list-row"><div class="check-box" onclick="toggleCheck(this)"></div><div class="lri"><div class="n" style="font-size:13px;">Family group photo — Groom side</div><div class="s">3:30 PM</div></div></div>
+        <div class="list-row"><div class="check-box" onclick="toggleCheck(this)"></div><div class="lri"><div class="n" style="font-size:13px;">Drone aerial — venue exterior</div><div class="s">Before 6PM · No-fly after sunset</div></div></div>
+        <div class="list-row"><div class="check-box" onclick="toggleCheck(this)"></div><div class="lri"><div class="n" style="font-size:13px;">Reception — first dance</div><div class="s">7:30 PM · Ballroom</div></div></div>
+      </div>
+      <div class="btn btn-cyan btn-full" style="margin-top:12px;" onclick="showToast('✅ Shot checklist synced to studio!')">Sync to Studio</div>
+    </div>
+
+    <!-- Team on site -->
+    <div style="font-size:10px;text-transform:uppercase;letter-spacing:.9px;color:var(--text-muted);font-weight:700;margin-bottom:10px;">Team On Site</div>
+    <div class="card">
+      <div class="list-row"><div class="av">RK</div><div class="lri"><div class="n">Ravi Kumar (You)</div><div class="s">Checked in 8:45 AM · Main hall</div></div><div class="badge badge-cyan">You</div></div>
+      <div class="list-row"><div class="av">PV</div><div class="lri"><div class="n">Preethi V</div><div class="s">Checked in 9:00 AM · Bridal suite</div></div><div class="badge badge-cyan">In</div></div>
+      <div class="list-row"><div class="av">MT</div><div class="lri"><div class="n">Manoj T (Video)</div><div class="s">En route · ETA 8 min</div></div><div class="badge badge-amber">Route</div></div>
+      <div class="list-row"><div class="av">SK</div><div class="lri"><div class="n">Saran K (Drone)</div><div class="s">Checked in 9:15 AM · Terrace</div></div><div class="badge badge-cyan">In</div></div>
+    </div>
+
+    <!-- Special Instructions -->
+    <div class="card" style="background:rgba(255,82,82,.05);border-color:rgba(255,82,82,.15);">
+      <div style="font-size:10px;text-transform:uppercase;letter-spacing:.9px;color:var(--red);font-weight:700;margin-bottom:8px;">⚠ Special Instructions</div>
+      <div style="font-size:12px;color:var(--text-muted);line-height:1.7;">• <strong style="color:var(--text);">NO FLASH</strong> — Bride is allergic · Use ambient/natural light<br>• Do NOT photograph groom's aunt (pink saree, last row)<br>• Same-day Instagram reel required — send to Manoj by 4PM<br>• Drone NO-FLY after 6:00 PM at this venue</div>
+    </div>
+
+    <!-- Emergency -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px;">
+      <div class="btn btn-red" onclick="showToast('🚨 Emergency alert sent to all team + studio!')">🚨 Emergency</div>
+      <div class="btn btn-outline" onclick="showToast('💬 Message sent to studio')">📨 Message Studio</div>
+    </div>
+  </div>
+</div>
+
+<!-- TASK DETAIL SUBPAGE -->
+<div class="subpage" id="task-detail-sp">
+  <div class="sp-header">
+    <div class="sp-back" onclick="closeSubpage('task-detail-sp')"><svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:var(--text-muted);fill:none;"><polyline points="15 18 9 12 15 6"/></svg></div>
+    <div class="sp-title">Task Details</div>
+    <div class="badge badge-red">Urgent</div>
+  </div>
+  <div class="sp-content">
+    <div style="font-family:'Syne',sans-serif;font-size:22px;font-weight:700;color:var(--text);margin-bottom:4px;">Upload Mehendi RAW Files</div>
+    <div style="font-size:12px;color:var(--text-muted);margin-bottom:16px;">Assigned by Arjun Mehta · May 31 · Deadline: Today EOD</div>
+
+    <div class="card-inset">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div><div style="font-size:9px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px;">Event</div><div style="font-size:12px;color:var(--text);">Priya & Karthik</div></div>
+        <div><div style="font-size:9px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px;">File Size</div><div style="font-size:12px;color:var(--text);">780 GB</div></div>
+        <div><div style="font-size:9px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px;">Card #</div><div style="font-size:12px;color:var(--text);">Cards 2 & 3</div></div>
+        <div><div style="font-size:9px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px;">Photos</div><div style="font-size:12px;color:var(--text);">320 RAW</div></div>
+      </div>
+    </div>
+
+    <div style="font-size:11px;color:var(--text-muted);line-height:1.7;margin-bottom:16px;">Upload both memory cards to the studio NAS at <strong style="color:var(--blue);">192.168.1.50/weddings/priya-karthik/mehendi/</strong> and confirm backup to cloud after upload completes.</div>
+
+    <div class="progress-track" style="height:6px;margin-bottom:6px;"><div class="progress-fill" style="width:45%;"></div></div>
+    <div style="font-size:11px;color:var(--text-muted);margin-bottom:16px;">Upload in progress · 351 GB of 780 GB · 45% · ETA 23 min</div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <div class="btn btn-blue" onclick="showToast('📁 Opening upload manager...')">View Upload</div>
+      <div class="btn btn-outline" onclick="showToast('✅ Task marked complete!')">Mark Done</div>
+    </div>
+  </div>
+</div>
+
+<!-- EDITING TASK SUBPAGE -->
+<div class="subpage" id="editing-task-sp">
+  <div class="sp-header">
+    <div class="sp-back" onclick="closeSubpage('editing-task-sp')"><svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:var(--text-muted);fill:none;"><polyline points="15 18 9 12 15 6"/></svg></div>
+    <div class="sp-title">Editing Task</div>
+    <div class="badge badge-purple">Active</div>
+  </div>
+  <div class="sp-content">
+    <div style="font-family:'Syne',sans-serif;font-size:22px;font-weight:700;color:var(--text);margin-bottom:4px;">Highlight Reel</div>
+    <div style="font-size:12px;color:var(--text-muted);margin-bottom:16px;">Priya & Karthik Wedding · Assigned: Aditya J · Due: Jun 12</div>
+
+    <!-- Workflow -->
+    <div class="wf-row">
+      <div class="wf-step"><div class="wf-circle done">✓</div><div class="wf-label done">Footage Review</div></div>
+      <div class="wf-line done"></div>
+      <div class="wf-step"><div class="wf-circle done">✓</div><div class="wf-label done">Rough Cut</div></div>
+      <div class="wf-line done"></div>
+      <div class="wf-step"><div class="wf-circle active">→</div><div class="wf-label">Color Grade</div></div>
+      <div class="wf-line"></div>
+      <div class="wf-step"><div class="wf-circle">4</div><div class="wf-label">Sound Mix</div></div>
+      <div class="wf-line"></div>
+      <div class="wf-step"><div class="wf-circle">5</div><div class="wf-label">Export</div></div>
+    </div>
+
+    <!-- Client Feedback -->
+    <div class="card" style="border-color:rgba(232,184,75,.2);background:rgba(232,184,75,.04);">
+      <div style="font-size:10px;text-transform:uppercase;letter-spacing:.9px;color:var(--gold);font-weight:700;margin-bottom:8px;">Client Feedback (V1)</div>
+      <div style="font-size:12px;color:var(--text-muted);line-height:1.6;">"We loved the edit! Can you please use 'Enna Solla Pogirai' as the background music and make the Baraat entry shorter (around 30 sec)? Also outdoor shots look a bit cool — make them warmer please."</div>
+      <div style="font-size:10px;color:var(--text-faint);margin-top:8px;font-family:'DM Mono',monospace;">— Priya, May 20 via Client Portal</div>
+    </div>
+
+    <div class="card-inset">
+      <div style="font-size:11px;font-weight:700;color:var(--text);margin-bottom:8px;">Revision Checklist (V2)</div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div style="display:flex;align-items:center;gap:8px;"><div class="check-box done"></div><div style="font-size:12px;color:var(--text-muted);">Music changed to "Enna Solla Pogirai"</div></div>
+        <div style="display:flex;align-items:center;gap:8px;"><div class="check-box done"></div><div style="font-size:12px;color:var(--text-muted);">Baraat entry trimmed to 30 sec</div></div>
+        <div style="display:flex;align-items:center;gap:8px;"><div class="check-box" onclick="toggleCheck(this)"></div><div style="font-size:12px;color:var(--text-muted);">Warm preset applied to outdoor shots</div></div>
+        <div style="display:flex;align-items:center;gap:8px;"><div class="check-box" onclick="toggleCheck(this)"></div><div style="font-size:12px;color:var(--text-muted);">Final export 4K H.264</div></div>
+      </div>
+    </div>
+
+    <div class="btn btn-blue btn-full" style="margin-top:8px;" onclick="showToast('📤 V2 submitted to studio for client review!')">Submit V2 for Review</div>
+    <div class="btn btn-outline btn-full" style="margin-top:8px;" onclick="showToast('💬 Note sent to Arjun')">Add Note to Studio</div>
+  </div>
+</div>
+
+<!-- TASKS SUBPAGE -->
+<div class="subpage" id="tasks-sp">
+  <div class="sp-header">
+    <div class="sp-back" onclick="closeSubpage('tasks-sp')"><svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:var(--text-muted);fill:none;"><polyline points="15 18 9 12 15 6"/></svg></div>
+    <div class="sp-title">Task Detail</div>
+  </div>
+  <div class="sp-content">
+    <div style="font-family:'Syne',sans-serif;font-size:22px;font-weight:700;color:var(--text);margin-bottom:4px;">Complete Shot Checklist</div>
+    <div style="font-size:12px;color:var(--text-muted);margin-bottom:16px;">Priya & Karthik · 7 of 12 shots confirmed · Due: Today</div>
+    <div class="btn btn-blue btn-full" onclick="openSubpage('event-ops-sp');closeSubpage('tasks-sp')">Open Live Shot Tracker</div>
+  </div>
+</div>
+
+<!-- ===== MODALS ===== -->
+<div class="modal-overlay" id="note-modal" onclick="closeModalOnOverlay(event,'note-modal')">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Add Note</div>
+    <div class="modal-sub">Send an update or note to the studio manager</div>
+    <div class="input-group"><label>Note Type</label>
+      <select class="input-field"><option>General update</option><option>Venue issue</option><option>Equipment issue</option><option>Client request</option><option>Urgent</option></select>
+    </div>
+    <div class="input-group"><label>Message</label><textarea class="input-field" rows="4" placeholder="Describe the update..."></textarea></div>
+    <div class="btn btn-blue btn-full" onclick="showToast('📤 Note sent to studio!');closeModal('note-modal')">Send to Studio</div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+function goPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  const p=document.getElementById('page-'+name);
+  if(p){p.classList.add('active');p.scrollTop=0;}
+  const n=document.getElementById('nav-'+name);
+  if(n)n.classList.add('active');
+}
+function openSubpage(id){document.getElementById(id).classList.add('open');}
+function closeSubpage(id){document.getElementById(id).classList.remove('open');}
+function openModal(id){document.getElementById(id).classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+function closeModalOnOverlay(e,id){if(e.target===document.getElementById(id))closeModal(id);}
+let tTimer;
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  clearTimeout(tTimer);tTimer=setTimeout(()=>t.classList.remove('show'),2800);
+}
+function switchTab(el){
+  el.parentElement.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+}
+function toggleCheck(el){
+  el.classList.toggle('done');
+  showToast(el.classList.contains('done')?'✅ Shot confirmed!':'↩ Shot unmarked');
+}
+let touchStartX=0;
+document.addEventListener('touchstart',e=>{touchStartX=e.touches[0].clientX;},{passive:true});
+document.addEventListener('touchend',e=>{
+  if(e.changedTouches[0].clientX-touchStartX>80&&touchStartX<40)
+    document.querySelectorAll('.subpage.open').forEach(s=>s.classList.remove('open'));
+},{passive:true});
+</script>
+<script src="assets/app.js"></script>
+</body>
+</html>
